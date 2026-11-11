@@ -121,6 +121,20 @@ var toolbox = {
           kind: 'block',
           type: 'up',
         },
+        {
+          kind: 'block',
+          type: 'setColor',
+          inputs: {
+            COLOUR: {
+              shadow: {
+                type: "constantColour",
+                fields: {
+                  COLOUR: "#911a44"
+                }
+              }
+            }
+          }
+        },
       ],
     },
   ],

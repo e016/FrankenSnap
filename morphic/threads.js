@@ -1314,7 +1314,10 @@ Process.prototype.evaluateInput = function (input) {
         }
     } else {
         //console.warn(input);
-        ans = Object.values(input.fields)[0]
+        ans = Object.values(input.fields)[0];
+        if (input.type === "constantColour") {
+            ans = Color.hexToColor(ans);
+        }
         if (ans && this.isAutoLambda(input)) {
             ans = this.reify(ans, new List());
         }
