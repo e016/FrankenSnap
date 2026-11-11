@@ -170,7 +170,7 @@ function invoke(
             action = proc.reportContextFor(action, receiver);
         }
         proc.initializeFor(action, contextArgs || new List());
-    } else if (action.kind instanceof BlockMorph) {
+    } else if (action instanceof BlockMorph) {
         proc.topBlock = action;
         if (receiver) {
             proc.homeContext = new Context();
@@ -433,7 +433,7 @@ ThreadManager.prototype.removeTerminatedProcesses = function () {
         var result,
             glow;
         if ((!proc.isRunning() && !proc.errorFlag) || proc.isDead) {
-            if (proc.topBlock.kind instanceof BlockMorph) {
+            if (proc.topBlock instanceof BlockMorph) {
                 proc.unflash();
                 // adjust the thread count indicator, if any
                 count = this.processesForBlock(proc.topBlock).length;
@@ -466,7 +466,7 @@ ThreadManager.prototype.removeTerminatedProcesses = function () {
                     proc.homeContext.receiver.stopTalking();
                 }
             }
-            if ((proc.topBlock instanceof ReporterBlockMorph &&
+            if ((proc.topBlock.output &&
                         proc.isClicked) ||
                     proc.isShowingResult || proc.exportResult) {
                 result = proc.homeContext.inputs[0];
@@ -991,16 +991,18 @@ Process.prototype.evaluateContext = function () {
     if (exp instanceof Array) {
         return this.evaluateSequence(exp);
     }
-    /*if (exp instanceof MultiArgMorph) {
+    // TODO: DO THIS
+    /*(if (exp instanceof MultiArgMorph) {
         return this.evaluateMultiSlot(exp, exp.inputs().length);
     }
     if (exp instanceof ArgLabelMorph) {
         return this.evaluateArgLabel(exp);
-    }
-    if (exp instanceof ArgMorph || (exp && exp.bindingID)) {
-        return this.evaluateInput(exp);
     }*/
-    if (exp.kind instanceof BlockMorph || exp instanceof InputList) {
+    // console.log(exp);
+    if ((exp.type && exp.type.includes("constant")) || (exp && exp.bindingID)) {
+        return this.evaluateInput(exp);
+    }
+    if (exp instanceof BlockMorph || exp instanceof InputList) {
         return this.evaluateBlock(exp, exp.inputs().length);
     }
     if (isString(exp)) {
@@ -1311,7 +1313,8 @@ Process.prototype.evaluateInput = function (input) {
             ans = this.context.variables.getVar(input.bindingID);
         }
     } else {
-        ans = input.evaluate();
+        //console.warn(input);
+        ans = Object.values(input.fields)[0]
         if (ans && this.isAutoLambda(input)) {
             ans = this.reify(ans, new List());
         }
@@ -1430,7 +1433,6 @@ Process.prototype.evaluateNextInputSet = function (element) {
         sel = this.context.expression?.selector,
         outer = this.context.outerContext, // for tail call elimination
         exp, ans;
-
     while (args.length > this.context.inputs.length) {
         exp = args[this.context.inputs.length];
         if (exp.isUnevaluated) {
@@ -1448,8 +1450,8 @@ Process.prototype.evaluateNextInputSet = function (element) {
                 break;
             }
         } else {
-            if (exp instanceof MultiArgMorph || exp instanceof ArgLabelMorph ||
-                    exp.kind instanceof BlockMorph) {
+            if (/*exp instanceof MultiArgMorph || exp instanceof ArgLabelMorph ||*/
+                    exp instanceof BlockMorph) {
                  this.pushContext(exp, outer);
                  break;
             } else { // asuming an ArgMorph
@@ -1495,6 +1497,8 @@ Process.prototype.throwError = function (error, element) {
     this.stop();
     this.errorFlag = true;
     this.topBlock.addErrorHighlight();
+    console.error(error);
+    debugger;
     if (ide.isAppMode) {
         ide.showMessage(localize(error.name) + '\n' + error.message);
     } else {
@@ -1674,7 +1678,7 @@ Process.prototype.evaluate = function (
         }
         return this.hyperEval(context, args);
     }
-    if (context.kind instanceof BlockMorph) {
+    if (context instanceof BlockMorph) {
         return this.evaluate(
             context.fullCopy().reify(),
             new List(),
@@ -2129,7 +2133,7 @@ Process.prototype.evaluateCustomBlock = function () {
         isRecursiveCall = () => {
             var clrBlock = lastCaller?.expression,
                 clr;
-            if (clrBlock.kind instanceof BlockMorph && clrBlock.isCustomBlock) {
+            if (clrBlock instanceof BlockMorph && clrBlock.isCustomBlock) {
                 clr = clrBlock.isGlobal ? clrBlock.definition
                         : this.blockReceiver().getMethod(clrBlock.semanticSpec);
             }
@@ -3324,8 +3328,8 @@ Process.prototype.reportIfElse = function (block) {
         // hyperize a (nested) list of Booleans
         if (this.context.accumulator === null) {
             // cache literal true/false cases for optimized evaluation
-            trueIsBlock = block.inputs()[1].kind instanceof BlockMorph;
-            falseIsBlock = block.inputs()[2].kind instanceof BlockMorph;
+            trueIsBlock = block.inputs()[1] instanceof BlockMorph;
+            falseIsBlock = block.inputs()[2] instanceof BlockMorph;
             this.context.accumulator = {
                 results : [],
                 trueIsLiteral : !trueIsBlock,
@@ -7475,7 +7479,7 @@ Process.prototype.reportBasicAttributeOf = function (attribute, name) {
         }
         if (isSnapObject(thatObj)) {
             this.assertAlive(thatObj);
-            if (attribute.kind instanceof BlockMorph) { // a "wish"
+            if (attribute instanceof BlockMorph) { // a "wish"
             	return this.reportContextFor(
              	   this.reify(
                 		thatObj.getMethod(attribute.semanticSpec)
@@ -7656,7 +7660,7 @@ Process.prototype.reportGet = function (query) {
         case 'scripts':
             return new List(
                 thisObj.scripts.sortedElements().filter(
-                    each => each.kind instanceof BlockMorph
+                    each => each instanceof BlockMorph
                 ).map(
                     each => each.fullCopy().reify()
                 )
@@ -7669,7 +7673,7 @@ Process.prototype.reportGet = function (query) {
             if (thisObj.solution) {
                 return new List(
                     thisObj.solution.scripts.sortedElements().filter(
-                        each => each.kind instanceof BlockMorph
+                        each => each instanceof BlockMorph
                     ).map(
                         each => new List([
                             each?.comment?.text() || '',
@@ -7693,7 +7697,7 @@ Process.prototype.reportGet = function (query) {
                             thisObj.getPrimitiveTemplates(
                                 category
                             ).filter(
-                                each => each.kind instanceof BlockMorph &&
+                                each => each instanceof BlockMorph &&
                                     !(each instanceof HatBlockMorph)
                             ).map(block => {
                                 let instance = block.fullCopy();
@@ -7917,12 +7921,12 @@ Process.prototype.doSet = function (attribute, value) {
             ['command', 'reporter', 'predicate', 'hat']
         ));
         rcvr.scripts.allChildren().forEach(morph => {
-            if (morph.kind instanceof BlockMorph || morph instanceof CommentMorph) {
+            if (morph instanceof BlockMorph || morph instanceof CommentMorph) {
                 morph.destroy();
             }
         });
         value.map(ring => rcvr.scripts.add(ring.expression.fullCopy()));
-        rcvr.scripts.forAllChildren(m => {if (m.kind instanceof BlockMorph) {
+        rcvr.scripts.forAllChildren(m => {if (m instanceof BlockMorph) {
             m.fixBlockColor();
         }});
         rcvr.scripts.cleanUp();
@@ -8248,7 +8252,7 @@ Process.prototype.reportMappedCode = function (aContext) {
                 }
             } else if (isSnapObject(ctx)) {
                 scripts = ctx.scripts.sortedElements().filter(
-                    each => each.kind instanceof BlockMorph
+                    each => each instanceof BlockMorph
                 ).map(
                     each => each.mappedCode()
                 );
@@ -8465,7 +8469,7 @@ Process.prototype.costumeNamed = function (name) {
     if (name instanceof Context) {
         name = name.toBlock();
     }
-    if (name.kind instanceof BlockMorph) {
+    if (name instanceof BlockMorph) {
         return new Costume(name.scriptPic(), localize('block'));
     }
     if (typeof name === 'number') {
@@ -8826,7 +8830,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             }
         }
         if (body.expression && body.expression.selector === 'doReport' &&
-                body.expression.inputs()[0].kind instanceof BlockMorph) {
+                body.expression.inputs()[0] instanceof BlockMorph) {
             return body.expression.inputs()[0].reify(body.inputs);
         }
         return body;
@@ -8850,7 +8854,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
     case 'global?':
         return (expr && expr.isCustomBlock) ? !!expr.isGlobal : true;
     case 'expression':
-        return expr.kind instanceof BlockMorph ? expr.fullCopy() : '';
+        return expr instanceof BlockMorph ? expr.fullCopy() : '';
     case 'type':
         return ['command', 'reporter', 'predicate', 'hat'].indexOf(
             this.reportTypeOf(block)
@@ -9851,7 +9855,7 @@ Process.prototype.doDefineBlock = function (upvar, label, context) {
 
     // replace upvar self references inside the definition body
     // with "reportEnvironment" reporters
-    if (context.expression.kind instanceof BlockMorph) {
+    if (context.expression instanceof BlockMorph) {
         this.compileBlockReferences(context, upvar);
     }
 
@@ -9931,7 +9935,7 @@ Process.prototype.compileBlockReferences = function (context, varName) {
         return;
     }
 
-    if (context.expression.kind instanceof BlockMorph) {
+    if (context.expression instanceof BlockMorph) {
         context.expression.forAllChildren(morph => {
             var ref;
             if (morph.selector === 'reportGetVar' &&
@@ -11375,7 +11379,7 @@ JSCompiler.prototype.compileInput = function (inp) {
             );
         }
     }
-    if (inp.kind instanceof BlockMorph) {
+    if (inp instanceof BlockMorph) {
         return this.compileExpression(inp);
     }
     throw new Error(

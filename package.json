@@ -19,15 +19,9 @@
   "author": "",
   "license": "Apache-2.0",
   "devDependencies": {
-    "css-loader": "^7.1.5",
-    "html-webpack-plugin": "^5.6.7",
-    "source-map-loader": "^5.0.0",
-    "style-loader": "^4.0.0",
-    "webpack": "^5.111.1",
-    "webpack-cli": "^7.2.3",
-    "webpack-dev-server": "^6.0.0"
   },
   "dependencies": {
+    "@blockly/field-angle": "^13.4.0",
     "blockly": "^13.4.0"
   }
 }

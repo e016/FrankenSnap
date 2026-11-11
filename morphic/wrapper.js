@@ -19,6 +19,18 @@ function SpriteIconMorph() {
   // nothing!
 }
 
+function CommandSlotMorph() {
+  // nothing!
+}
+
+function ReporterSlotMorph() {
+  // nothing!
+}
+
+function CSlotMorph() {
+  // nothing!
+}
+
 function BlockMorph(block) {
   if (typeof block === "string") {
   } else {
@@ -28,18 +40,25 @@ function BlockMorph(block) {
     this.id = block.id;
     this.next = null;
     if (block.next) {
-        this.next = new BlockMorph(block.next);
+        this.next = new BlockMorph(block.next.block);
         this.next.parent = this;
     }
     this.myInputs = block.inputs || {};
-    this.cachedInputs = Object.key(this.myInputs).map((key) => {
+    this.fields = block.fields || {};
+    Object.keys(this.myInputs).forEach((key) => {
         let value = this.myInputs[key];
-        this.myInputs[key] = new BlockMorph(value);
+        let blockKey = value.block ? "block" : "shadow";
+        this.myInputs[key][blockKey] = new BlockMorph(value[blockKey]);
+        this.myInputs[key].parent = this;
+    })
+    this.cachedInputs = Object.keys(this.myInputs).map((key) => {
+      let blockKey = this.myInputs[key].block ? "block" : "shadow";
+        return this.myInputs[key][blockKey];
     })
   }
 }
 BlockMorph.prototype.inputs = function () {
-    return Object.values(this.myInputs);
+    return this.cachedInputs;
 }
 BlockMorph.prototype.topBlock = function () {
     if (this.parent && this.parent.topBlock) {
@@ -67,6 +86,14 @@ BlockMorph.prototype.blockSequence = function () {
     }
     return sequence;
 };
+
+BlockMorph.prototype.removeHighlight = function () {
+    // nothing!
+}
+
+BlockMorph.prototype.addErrorHighlight = function () {
+    // nothing!
+}
 
 // SpriteMorph monkeypatching
 

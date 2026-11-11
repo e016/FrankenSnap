@@ -55,7 +55,9 @@ function main() {
       null,
       2,
     );
-  
+    if (!space.blocks) {
+      return;
+    }
     /* BlockMorph.prototype.mouseClickLeft = function () {
           var top = this.topBlock(),
               receiver = top.scriptTarget(),
@@ -116,6 +118,7 @@ function main() {
   world.add(stage);
   stage.color = new Color(150, 150, 230);
   let sprite = new SpriteMorph();
+  SpriteMorph.prototype.blocks = SpriteMorph.prototype.primitiveBlocks();
   stage.add(sprite);
   runCode();
   loop();

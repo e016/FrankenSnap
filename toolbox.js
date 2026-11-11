@@ -23,14 +23,52 @@ var toolbox = {
         {
           kind: 'block',
           type: 'forward',
+          inputs: {
+            STEPS: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "10",
+                },
+              },
+            }
+          }
         },
         {
           kind: 'block',
           type: 'gotoXY',
+          inputs: {
+            X: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            Y: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            }
+          }
         },
         {
           kind: 'block',
           type: 'setHeading',
+          inputs: {
+            DEGREES: {
+              shadow: {
+                type: "constantDegrees",
+                fields: {
+                  NUM: "90",
+                },
+              },
+            }
+          }
         },
         {
           kind: 'block',

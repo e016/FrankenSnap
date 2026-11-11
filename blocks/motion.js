@@ -6,6 +6,7 @@
 if (!blocks) {
   var blocks = [];
 }
+registerFieldAngle();
 blocks = [...blocks, ...[
   {
     type: 'constantNum',
@@ -16,8 +17,23 @@ blocks = [...blocks, ...[
         name: 'NUM',
       },
     ],
-    previousStatement: null,
-    nextStatement: null,
+    output: "Number",
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'constantDegrees',
+    message0: '%1',
+    args0: [
+      {
+        type: 'field_angle',
+        name: 'DEGREES',
+        value: 90,
+        mode: Mode.COMPASS
+      },
+    ],
+    output: "Number",
     style: "motion_blocks",
     tooltip: '',
     helpUrl: '',
