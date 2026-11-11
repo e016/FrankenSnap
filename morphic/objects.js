@@ -8334,6 +8334,7 @@ SpriteMorph.prototype.angleToXY = function (x, y) {
 SpriteMorph.prototype.turn = function (degrees) {
     console.trace();
     this.setHeading(this.heading + (+degrees || 0));
+    debugger;
 };
 
 SpriteMorph.prototype.turnLeft = function (degrees) {

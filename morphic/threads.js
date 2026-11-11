@@ -968,6 +968,7 @@ Process.prototype.doChangeProcess = function (choice, process) {
 
 Process.prototype.evaluateContext = function () {
     var exp = this.context.expression;
+    console.log(exp, this.context);
 
     // keep track of overall frames for profiling purposes.
     // also keep track of frames inside the current atomic step.
@@ -1312,7 +1313,7 @@ Process.prototype.evaluateInput = function (input) {
             ans = this.context.variables.getVar(input.bindingID);
         }
     } else {
-        //console.warn(input);
+        console.warn(input);
         ans = Object.values(input.fields)[0];
         if (input.type === "constantColour") {
             ans = Color.hexToColor(ans);
@@ -3630,7 +3631,7 @@ Process.prototype.doRepeat = function (counter, body) {
     var block = this.context.expression,
         outer = this.context.outerContext, // for tail call elimination
         isCustomBlock = this.context.isCustomBlock;
-
+    console.warn(this.context, counter);
     if (isNaN(counter) || counter < 1) {
 	// was '=== 0', which caused infinite loops on non-ints
         return null;
