@@ -40,6 +40,7 @@ function CSlotMorph() {
 function BlockMorph(block) {
   if (typeof block === "string") {
   } else {
+    this.selector = block.type || "";
     this.type = block.type;
     this.x = block.x;
     this.y = block.y;
@@ -55,12 +56,13 @@ function BlockMorph(block) {
         let value = this.myInputs[key];
         let blockKey = value.block ? "block" : "shadow";
         this.myInputs[key][blockKey] = new BlockMorph(value[blockKey]);
-        this.myInputs[key].parent = this;
+        this.myInputs[key][blockKey].parent = this;
     })
     this.cachedInputs = Object.keys(this.myInputs).map((key) => {
       let blockKey = this.myInputs[key].block ? "block" : "shadow";
         return this.myInputs[key][blockKey];
-    })
+    });
+    console.log(this);
   }
 }
 BlockMorph.prototype.inputs = function () {

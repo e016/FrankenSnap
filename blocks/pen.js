@@ -1,12 +1,8 @@
-/**
- * @license
- * Copyright 2023 Google LLC
- * SPDX-License-Identifier: Apache-2.0
- */
+
 if (!blocks) {
   var blocks = [];
 }
-registerFieldColour();
+
 blocks = [...blocks, ...[
   {
     type: 'constantColour',

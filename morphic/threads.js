@@ -688,7 +688,6 @@ function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.isSilentVar = false; // silences missing variable references in widgets
 
     if (topBlock) {
-        console.log(this.homeContext);
         this.homeContext.variables.parentFrame =
             this.homeContext.receiver.variables;
         this.context = new Context(
@@ -1470,6 +1469,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                         ans = this.context.variables.getVar(exp.bindingID);
                     }
                 } else {
+                    console.log(exp);
                     ans = exp.evaluate();
                     if (ans && this.isAutoLambda(exp)) {
                         ans = this.reify(ans, new List());
@@ -1502,6 +1502,7 @@ Process.prototype.throwError = function (error, element) {
     this.topBlock.addErrorHighlight();
     console.error(error);
     debugger;
+    return;
     if (ide.isAppMode) {
         ide.showMessage(localize(error.name) + '\n' + error.message);
     } else {

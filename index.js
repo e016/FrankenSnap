@@ -3,7 +3,8 @@ function main() {
   const codeDiv = document.getElementById("generatedCode").firstChild;
   const outputDiv = document.getElementById("output");
   const blocklyDiv = document.getElementById("blocklyDiv");
-  
+  registerFieldAngle();
+  registerFieldColour();
   Blockly.common.defineBlocks(
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );

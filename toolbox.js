@@ -106,6 +106,41 @@ var toolbox = {
     },
     {
       kind: 'category',
+      name: 'Looks',
+      categorystyle: 'looks_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'bubble',
+          inputs: {
+            MESSAGE: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "Hello!"
+                }
+              }
+            }
+          }
+        },
+        {
+          kind: 'block',
+          type: 'doThink',
+          inputs: {
+            MESSAGE: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "Hmm..."
+                }
+              }
+            }
+          }
+        },
+      ],
+    },
+    {
+      kind: 'category',
       name: 'Pen',
       categorystyle: 'pen_category',
       contents: [
@@ -130,6 +165,27 @@ var toolbox = {
                 type: "constantColour",
                 fields: {
                   COLOUR: "#911a44"
+                }
+              }
+            }
+          }
+        },
+      ],
+    },
+    {
+      kind: 'category',
+      name: 'Control',
+      categorystyle: 'control_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'doRepeat',
+          inputs: {
+            TIMES: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "10"
                 }
               }
             }
