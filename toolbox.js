@@ -36,6 +36,34 @@ var toolbox = {
         },
         {
           kind: 'block',
+          type: 'turn',
+          inputs: {
+            DEGREES: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "15",
+                },
+              },
+            }
+          }
+        },
+        {
+          kind: 'block',
+          type: 'turnLeft',
+          inputs: {
+            DEGREES: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "15",
+                },
+              },
+            }
+          }
+        },
+        {
+          kind: 'block',
           type: 'gotoXY',
           inputs: {
             X: {

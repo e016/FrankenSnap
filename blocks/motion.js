@@ -55,6 +55,38 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'turn',
+    message0: 'turn ↻ %1 degrees',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'DEGREES',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'turnLeft',
+    message0: 'turn ↺ %1 degrees',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'DEGREES',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'gotoXY',
     message0: 'go to x: %1 y: %2',
     args0: [
