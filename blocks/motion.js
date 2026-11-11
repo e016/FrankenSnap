@@ -8,7 +8,22 @@ if (!blocks) {
 }
 blocks = [...blocks, ...[
   {
-    type: 'motion_move_steps',
+    type: 'constantNum',
+    message0: '%1',
+    args0: [
+      {
+        type: 'field_number',
+        name: 'NUM',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'forward',
     message0: 'move %1 steps',
     args0: [
       {
@@ -24,7 +39,7 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
-    type: 'motion_goto_xy',
+    type: 'gotoXY',
     message0: 'go to x: %1 y: %2',
     args0: [
       {
@@ -45,7 +60,7 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
-    type: 'motion_point_direction',
+    type: 'setHeading',
     message0: 'point towards %1',
     args0: [
       {

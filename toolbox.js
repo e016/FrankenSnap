@@ -22,19 +22,38 @@ var toolbox = {
       contents: [
         {
           kind: 'block',
-          type: 'motion_move_steps',
+          type: 'forward',
         },
         {
           kind: 'block',
-          type: 'motion_goto_xy',
+          type: 'gotoXY',
         },
         {
           kind: 'block',
-          type: 'motion_point_direction',
+          type: 'setHeading',
         },
         {
           kind: 'block',
-          type: 'math_number',
+          type: 'constantNum',
+        },
+      ],
+    },
+    {
+      kind: 'category',
+      name: 'Pen',
+      categorystyle: 'pen_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'clear',
+        },
+        {
+          kind: 'block',
+          type: 'down',
+        },
+        {
+          kind: 'block',
+          type: 'up',
         },
       ],
     },
