@@ -8738,6 +8738,8 @@ SpriteMorph.prototype.allHatBlocksForKey = function (key) {
 };
 
 SpriteMorph.prototype.allHatBlocksForInteraction = function (interaction) {
+    //! TEMPORARY
+    return [];
     if (interaction === 'init') {
         return this.allHatBlocksFor('__init__');
     }
@@ -8777,6 +8779,7 @@ SpriteMorph.prototype.hasGenericHatBlocks = function () {
 };
 
 SpriteMorph.prototype.allGenericHatBlocks = function () {
+    return []; //! TEMPORARY
     var generics = ['receiveCondition', 'receiveConditionEvent'];
     return this.scripts.children.filter(morph =>
         morph instanceof CustomHatBlockMorph ||

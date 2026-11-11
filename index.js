@@ -1,13 +1,12 @@
-/**
- * @license
- * Copyright 2023 Google LLC
- * SPDX-License-Identifier: Apache-2.0
- */
-
 // Set up UI elements and inject Blockly
 const codeDiv = document.getElementById("generatedCode").firstChild;
 const outputDiv = document.getElementById("output");
 const blocklyDiv = document.getElementById("blocklyDiv");
+
+Blockly.common.defineBlocks(
+  Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
+);
+
 const ws = Blockly.inject(blocklyDiv, {
   toolbox,
   startHats: true,
@@ -89,4 +88,13 @@ const loop = function () {
 };
 
 const world = new WorldMorph(document.getElementById("output"), false);
+world.isDevMode = true;
+(() => {
+  let stage = new StageMorph();
+  world.add(stage);
+  stage.color = new Color(150, 150, 230);
+
+  let sprite = new SpriteMorph();
+  stage.add(sprite);
+})();
 loop();

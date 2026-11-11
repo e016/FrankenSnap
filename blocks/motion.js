@@ -3,8 +3,10 @@
  * Copyright 2023 Google LLC
  * SPDX-License-Identifier: Apache-2.0
  */
-
-var blocks = Blockly.common.createBlockDefinitionsFromJsonArray([
+if (!blocks) {
+  var blocks = [];
+}
+blocks = [...blocks, ...[
   {
     type: 'motion_move_steps',
     message0: 'move %1 steps',
@@ -17,7 +19,7 @@ var blocks = Blockly.common.createBlockDefinitionsFromJsonArray([
     ],
     previousStatement: null,
     nextStatement: null,
-    colour: 160,
+    style: "motion_blocks",
     tooltip: '',
     helpUrl: '',
   },
@@ -38,7 +40,7 @@ var blocks = Blockly.common.createBlockDefinitionsFromJsonArray([
     ],
     previousStatement: null,
     nextStatement: null,
-    colour: 160,
+    style: "motion_blocks",
     tooltip: '',
     helpUrl: '',
   },
@@ -54,10 +56,11 @@ var blocks = Blockly.common.createBlockDefinitionsFromJsonArray([
     ],
     previousStatement: null,
     nextStatement: null,
-    colour: 160,
+    style: "motion_blocks",
     tooltip: '',
     helpUrl: '',
   },
-]);
+]];
 
-Blockly.common.defineBlocks(blocks);
+
+

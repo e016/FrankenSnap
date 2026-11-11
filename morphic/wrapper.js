@@ -8,3 +8,27 @@
 */
 
 // TODO: Actually make this!
+
+function ScriptsMorph() {
+
+}
+
+function IDE_Morph () {
+    // nothing!
+}
+
+function SpriteIconMorph () {
+    // nothing!
+}
+
+// SpriteMorph monkeypatching
+
+SpriteMorph.prototype.allGenericHatBlocks = function () {
+    // currently none yet!
+    return [];
+}
+
+SpriteMorph.prototype.allHatBlocksForInteraction = function () {
+    // currently none yet!
+    return [];
+}

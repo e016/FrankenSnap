@@ -18,7 +18,7 @@ var toolbox = {
     {
       kind: 'category',
       name: 'Motion',
-      categorystyle: 'logic_category',
+      categorystyle: 'motion_category',
       contents: [
         {
           kind: 'block',

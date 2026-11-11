@@ -1,24 +1,12 @@
-/**
- * @license
- * Copyright 2023 Google LLC
- * SPDX-License-Identifier: Apache-2.0
- */
-
 const storageKey = 'mainWorkspace';
 
-/**
- * Saves the state of the workspace to browser's local storage.
- * @param {Blockly.Workspace} workspace Blockly workspace to save.
- */
+
 var save = function (workspace) {
   const data = Blockly.serialization.workspaces.save(workspace);
   window.localStorage?.setItem(storageKey, JSON.stringify(data));
 };
 
-/**
- * Loads saved state from local storage into the given workspace.
- * @param {Blockly.Workspace} workspace Blockly workspace to load into.
- */
+
 var load = function (workspace) {
   const data = window.localStorage?.getItem(storageKey);
   if (!data) return;
