@@ -8,6 +8,16 @@ function main() {
   Blockly.common.defineBlocks(
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );
+
+  Object.keys(Blockly.Blocks).forEach((type) => {
+    let originalBlockFun = Blockly.Blocks[type].init;
+    Blockly.Blocks[type].init = function (...args) {
+      if (blocks.find((e) => e.type === this.type).output) {
+        this.data = "REPORTER"
+      };
+      return originalBlockFun.call(this, ...args);
+    }
+  })
   
   const ws = Blockly.inject(blocklyDiv, {
     toolbox,
@@ -50,7 +60,7 @@ function main() {
   });
   
   const runCode = () => {
-    let space = Blockly.serialization.workspaces.save(ws)
+    let space = Blockly.serialization.workspaces.save(ws);
     codeDiv.innerHTML = JSON.stringify(
       space,
       null,
@@ -111,7 +121,7 @@ function main() {
     requestAnimationFrame(loop);
     world.doOneCycle();
   };
-  
+  window.workspace = ws;
   const world = new WorldMorph(document.getElementById("output"), false);
   window.world = world;
   world.isDevMode = true;

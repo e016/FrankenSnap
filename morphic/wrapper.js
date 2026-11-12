@@ -33,8 +33,32 @@ function ReporterSlotMorph() {
   // nothing!
 }
 
-function CSlotMorph() {
+function RingMorph() {
   // nothing!
+}
+
+function CSlotMorph(nb) {
+  this._nb = nb;
+  this._nb.parent = this;
+  this.fields = {};
+  this.fields.NESTED_BLOCK = nb;
+  this.isStatic = true;
+}
+
+CSlotMorph.prototype.nestedBlock = function () {
+  return this._nb;
+}
+
+CSlotMorph.prototype.evaluate = function () {
+  return this.nestedBlock();
+}
+
+CSlotMorph.prototype.fullCopy = function () {
+  return new CSlotMorph(this.nestedBlock());
+}
+
+CSlotMorph.prototype.parentThatIsA = function () {
+  return this.parent;
 }
 
 function BlockMorph(block) {
@@ -45,6 +69,7 @@ function BlockMorph(block) {
     this.x = block.x;
     this.y = block.y;
     this.id = block.id;
+    this.data = block.data || null;
     this.next = null;
     if (block.next) {
         this.next = new BlockMorph(block.next.block);
@@ -55,14 +80,14 @@ function BlockMorph(block) {
     Object.keys(this.myInputs).forEach((key) => {
         let value = this.myInputs[key];
         let blockKey = value.block ? "block" : "shadow";
-        this.myInputs[key][blockKey] = new BlockMorph(value[blockKey]);
+        let block = new BlockMorph(value[blockKey])
+        this.myInputs[key][blockKey] = block.data === "REPORTER" ? block : new CSlotMorph(block);
         this.myInputs[key][blockKey].parent = this;
     })
     this.cachedInputs = Object.keys(this.myInputs).map((key) => {
       let blockKey = this.myInputs[key].block ? "block" : "shadow";
         return this.myInputs[key][blockKey];
     });
-    console.log(this);
   }
 }
 BlockMorph.prototype.inputs = function () {
@@ -101,6 +126,14 @@ BlockMorph.prototype.removeHighlight = function () {
 
 BlockMorph.prototype.addErrorHighlight = function () {
     // nothing!
+}
+
+BlockMorph.prototype.fullCopy = function () {
+  return this;
+}
+
+BlockMorph.prototype.show = function () {
+  // nothing
 }
 
 // SpriteMorph monkeypatching

@@ -8332,9 +8332,7 @@ SpriteMorph.prototype.angleToXY = function (x, y) {
 };
 
 SpriteMorph.prototype.turn = function (degrees) {
-    console.trace();
     this.setHeading(this.heading + (+degrees || 0));
-    debugger;
 };
 
 SpriteMorph.prototype.turnLeft = function (degrees) {
@@ -8727,6 +8725,7 @@ SpriteMorph.prototype.allHatBlocksFor = function (message) {
 };
 
 SpriteMorph.prototype.allHatBlocksForKey = function (key) {
+    return []; //! TEMPORARY
     return this.scripts.children.filter(morph => {
         if (morph.selector) {
             if (morph.selector === 'receiveKey') {
