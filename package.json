@@ -19,6 +19,7 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
+    "@blockly/block-plus-minus": "^13.4.0",
     "@blockly/field-angle": "^13.4.0",
     "@blockly/field-colour": "^13.4.0",
     "blockly": "^13.4.0"

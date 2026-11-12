@@ -14,11 +14,20 @@ Blockly.Theme.defineTheme("SnapTheme", {
     pen_category: {
       colour: "#00a178",
     },
+    control_category: {
+      colour: "#e6a822"
+    },
     math_category: {
       colour: "#62c213",
     },
-    control_category: {
-      colour: "#e6a822"
+    sensing_category: {
+      colour: "#0494dc",
+    },
+    data_category: {
+      colour: "#f3761d",
+    },
+    lists_category: {
+      colour: "#d94d11",
     },
     other_category: {
       colour: "#969696"
@@ -45,15 +54,30 @@ Blockly.Theme.defineTheme("SnapTheme", {
       colourSecondary: "#008160",
       colourTertiary: "#008664",
     },
+    control_blocks: {
+      colourPrimary: "#e6a822",
+      colourSecondary: "#b8861b",
+      colourTertiary: "#c08c1c"
+    },
     math_blocks: {
       colourPrimary: "#62c213",
       colourSecondary: "#4e9b0f",
       colourTertiary: "#52a210"
     },
-    control_blocks: {
-      colourPrimary: "#e6a822",
-      colourSecondary: "#b8861b",
-      colourTertiary: "#c08c1c"
+    sensing_blocks: {
+      colourPrimary: "#0494dc",
+      colourSecondary: "#0376b0",
+      colourTertiary: "#037bb7"
+    },
+    data_blocks: {
+      colourPrimary: "#f3761d",
+      colourSecondary: "#c25e17",
+      colourTertiary: "#ca6218"
+    },
+    lists_blocks: {
+      colourPrimary: "#d94d11",
+      colourSecondary: "#ae3e0e",
+      colourTertiary: "#b5400e"
     },
     other_blocks: {
       colourPrimary: "#969696",

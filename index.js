@@ -9,6 +9,12 @@ function main() {
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );
 
+  Blockly.Extensions.registerMutator(
+    'list_mutator', 
+    MULTI_ARG_MUTATOR, 
+    function() { this.itemCount = 1; }
+  );
+
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
     Blockly.Blocks[type].init = function (...args) {

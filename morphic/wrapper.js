@@ -33,10 +33,6 @@ function ReporterSlotMorph() {
   // nothing!
 }
 
-function RingMorph() {
-  // nothing!
-}
-
 function CSlotMorph(nb) {
   this._nb = nb;
   this._nb.parent = this;
@@ -62,6 +58,9 @@ CSlotMorph.prototype.parentThatIsA = function () {
 };
 
 function BlockMorph(block) {
+  this.init(block);
+}
+BlockMorph.prototype.init = function (block) {
   if (typeof block === "string") {
   } else {
     this.selector = block.type || "";
@@ -136,6 +135,26 @@ BlockMorph.prototype.fullCopy = function () {
 BlockMorph.prototype.show = function () {
   // nothing
 };
+
+// RingMorph
+
+RingMorph.prototype = new BlockMorph();
+RingMorph.prototype.constructor = RingMorph;
+RingMorph.uber = BlockMorph.prototype;
+
+// BooleanSlotMorph preferences settings
+
+RingMorph.prototype.isTernary = false;
+
+// BooleanSlotMorph instance creation:
+
+function RingMorph(block) {
+  this.init(block);
+}
+
+RingMorph.prototype.init = function (block) {
+  RingMorph.uber.init.call(this, block)
+}
 
 // SpriteMorph monkeypatching
 

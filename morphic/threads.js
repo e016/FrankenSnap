@@ -1051,6 +1051,7 @@ Process.prototype.evaluateBlock = function (block, argCount) {
             rcvr = this;
         }
         if (this.isCatchingErrors) {
+            console.warn(selector);
             try {
                 this.returnValueToParentContext(
                     rcvr[selector].apply(rcvr, inputs)
@@ -3265,7 +3266,7 @@ Process.prototype.doIfElse = function () {
     var args = this.context.inputs,
         outer = this.context.outerContext, // for tail call elimination
         isCustomBlock = this.context.isCustomBlock;
-
+    console.warn(args);
     this.popContext();
     if (args[0]) {
         if (args[1]) {
