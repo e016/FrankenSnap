@@ -8,12 +8,12 @@
 */
 
 Color.hexToColor = function (hex) {
-  let cleanHex = hex.replace(/^#/, '');
+  let cleanHex = hex.replace(/^#/, "");
   const r = parseInt(cleanHex.substring(0, 2), 16);
   const g = parseInt(cleanHex.substring(2, 4), 16);
   const b = parseInt(cleanHex.substring(4, 6), 16);
   return new Color(r, g, b);
-}
+};
 
 function ScriptsMorph() {}
 
@@ -47,19 +47,19 @@ function CSlotMorph(nb) {
 
 CSlotMorph.prototype.nestedBlock = function () {
   return this._nb;
-}
+};
 
 CSlotMorph.prototype.evaluate = function () {
   return this.nestedBlock();
-}
+};
 
 CSlotMorph.prototype.fullCopy = function () {
   return new CSlotMorph(this.nestedBlock());
-}
+};
 
 CSlotMorph.prototype.parentThatIsA = function () {
   return this.parent;
-}
+};
 
 function BlockMorph(block) {
   if (typeof block === "string") {
@@ -72,69 +72,70 @@ function BlockMorph(block) {
     this.data = block.data || null;
     this.next = null;
     if (block.next) {
-        this.next = new BlockMorph(block.next.block);
-        this.next.parent = this;
+      this.next = new BlockMorph(block.next.block);
+      this.next.parent = this;
     }
     this.myInputs = block.inputs || {};
     this.fields = block.fields || {};
     Object.keys(this.myInputs).forEach((key) => {
-        let value = this.myInputs[key];
-        let blockKey = value.block ? "block" : "shadow";
-        let block = new BlockMorph(value[blockKey])
-        this.myInputs[key][blockKey] = block.data === "REPORTER" ? block : new CSlotMorph(block);
-        this.myInputs[key][blockKey].parent = this;
-    })
+      let value = this.myInputs[key];
+      let blockKey = value.block ? "block" : "shadow";
+      let block = new BlockMorph(value[blockKey]);
+      this.myInputs[key][blockKey] =
+        block.data === "REPORTER" ? block : new CSlotMorph(block);
+      this.myInputs[key][blockKey].parent = this;
+    });
     this.cachedInputs = Object.keys(this.myInputs).map((key) => {
       let blockKey = this.myInputs[key].block ? "block" : "shadow";
-        return this.myInputs[key][blockKey];
+      return this.myInputs[key][blockKey];
     });
   }
 }
 BlockMorph.prototype.inputs = function () {
-    return this.cachedInputs;
-}
+  return this.cachedInputs;
+};
 BlockMorph.prototype.topBlock = function () {
-    if (this.parent && this.parent.topBlock) {
-        return this.parent.topBlock();
-    }
-    return this;
+  if (this.parent && this.parent.topBlock) {
+    return this.parent.topBlock();
+  }
+  return this;
 };
 
 BlockMorph.prototype.nextBlock = function (block) {
-    // set / get the block attached to my bottom
-    if (block) {
-        //! nothing here yet!
-        return null;
-    } else {
-        return this.next;
-    }
+  // set / get the block attached to my bottom
+  if (block) {
+    //! nothing here yet!
+    return null;
+  } else {
+    return this.next;
+  }
 };
 
 BlockMorph.prototype.blockSequence = function () {
-    var sequence = [this],
-        nb = this.nextBlock();
-    while (nb) {
-        sequence.push(nb);
-        nb = nb.nextBlock();
-    }
-    return sequence;
+  var sequence = [this],
+    nb = this.nextBlock();
+  while (nb) {
+    sequence.push(nb);
+    nb = nb.nextBlock();
+  }
+  return sequence;
 };
 
 BlockMorph.prototype.removeHighlight = function () {
-    // nothing!
-}
+  // nothing!
+};
 
 BlockMorph.prototype.addErrorHighlight = function () {
-    // nothing!
-}
+  // nothing!
+};
 
 BlockMorph.prototype.fullCopy = function () {
   return this;
-}
+};
 
 BlockMorph.prototype.show = function () {
   // nothing
-}
+};
 
 // SpriteMorph monkeypatching
 
@@ -146,4 +147,64 @@ SpriteMorph.prototype.allGenericHatBlocks = function () {
 SpriteMorph.prototype.allHatBlocksForInteraction = function () {
   // currently none yet!
   return [];
+};
+
+// BooleanSlotMorph, for bubbles and variable watchers
+
+var BooleanSlotMorph;
+
+BooleanSlotMorph.prototype = new Morph();
+BooleanSlotMorph.prototype.constructor = BooleanSlotMorph;
+BooleanSlotMorph.uber = Morph.prototype;
+
+// BooleanSlotMorph preferences settings
+
+BooleanSlotMorph.prototype.isTernary = false;
+
+// BooleanSlotMorph instance creation:
+
+function BooleanSlotMorph(initialValue) {
+  this.init(initialValue);
+}
+
+BooleanSlotMorph.prototype.init = function (initialValue) {
+  this.value = typeof initialValue === "boolean" ? initialValue : null;
+  this.isUnevaluated = false;
+  this.progress = 0; // for animation state, not persisted
+  BooleanSlotMorph.uber.init.call(this);
+  this.alpha = 1;
+  this.fontSize = 14;
+  this.fixLayout();
+};
+
+BooleanSlotMorph.prototype.toString = function (initialValue) {
+  return "a BooleanSlotMorph()"
+};
+
+BooleanSlotMorph.prototype.fixLayout = function () {
+  this.setExtent(new Point(this.textLabelExtent().x, 20));
+};
+
+BooleanSlotMorph.prototype.render = function (ctx) {
+  ctx.font = new StringMorph(null, this.fontSize, null, true).font();
+  ctx.textAlign = "left";
+  ctx.fillStyle = this.value ? "rgb(0, 255, 0)" : "rgb(255, 0, 0)";
+  ctx.fillRect(0, 0, this.width(), this.height());
+};
+
+BooleanSlotMorph.prototype.textLabelExtent = function () {
+  var t, f;
+  t = new StringMorph(
+    localize("true"),
+    this.fontSize,
+    null,
+    true, // bold
+  );
+  f = new StringMorph(
+    localize("false"),
+    this.fontSize,
+    null,
+    true, // bold
+  );
+  return new Point(Math.max(t.width(), f.width()), t.height());
 };

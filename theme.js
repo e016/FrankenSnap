@@ -19,6 +19,9 @@ Blockly.Theme.defineTheme("SnapTheme", {
     },
     control_category: {
       colour: "#e6a822"
+    },
+    other_category: {
+      colour: "#969696"
     }
   },
   blockStyles: {
@@ -51,6 +54,11 @@ Blockly.Theme.defineTheme("SnapTheme", {
       colourPrimary: "#e6a822",
       colourSecondary: "#b8861b",
       colourTertiary: "#c08c1c"
+    },
+    other_blocks: {
+      colourPrimary: "#969696",
+      colourSecondary: "#787878",
+      colourTertiary: "#7d7d7d"
     }
   },
   fontStyle: {

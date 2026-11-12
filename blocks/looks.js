@@ -27,7 +27,6 @@ blocks = [...blocks, ...[
       {
         type: 'input_value',
         name: 'MESSAGE',
-        check: 'String',
       },
     ],
     previousStatement: null,
@@ -43,7 +42,6 @@ blocks = [...blocks, ...[
       {
         type: 'input_value',
         name: 'MESSAGE',
-        check: 'String',
       },
     ],
     previousStatement: null,

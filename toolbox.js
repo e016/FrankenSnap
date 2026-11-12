@@ -141,6 +141,13 @@ var toolbox = {
     },
     {
       kind: 'category',
+      name: 'Sound',
+      categorystyle: 'sound_category',
+      contents: [
+      ],
+    },
+    {
+      kind: 'category',
       name: 'Pen',
       categorystyle: 'pen_category',
       contents: [
@@ -173,10 +180,31 @@ var toolbox = {
       ],
     },
     {
+      kind: 'sep',
+    },
+    {
       kind: 'category',
       name: 'Control',
       categorystyle: 'control_category',
       contents: [
+        {
+          kind: 'block',
+          type: 'doWarp'
+        },
+        {
+          kind: 'block',
+          type: 'doWait',
+          inputs: {
+            SECONDS: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "1"
+                }
+              }
+            }
+          }
+        },
         {
           kind: 'block',
           type: 'doRepeat',
@@ -190,6 +218,17 @@ var toolbox = {
               }
             }
           }
+        },
+      ],
+    },
+    {
+      kind: 'category',
+      name: 'Operators',
+      categorystyle: 'math_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'constantBoolean',
         },
       ],
     },

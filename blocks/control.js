@@ -5,6 +5,41 @@ if (!blocks) {
 
 blocks = [...blocks, ...[
   {
+    type: 'doWarp',
+    message0: 'warp %1 %2',
+    args0: [
+      {
+        type: 'input_dummy',
+        name: 'DUMMY',
+      },
+      {
+        type: 'input_statement',
+        name: 'ACTION',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "other_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'doWait',
+    message0: 'wait %1 seconds',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'SECONDS',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'doRepeat',
     message0: 'repeat %1 %2',
     args0: [

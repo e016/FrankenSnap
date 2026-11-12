@@ -1316,6 +1316,12 @@ Process.prototype.evaluateInput = function (input) {
         if (input.type === "constantColour") {
             ans = Color.hexToColor(ans);
         }
+        if (input.type === "constantNumber") {
+            ans = +ans;
+        }
+        if (input.type === "constantBoolean") {
+            ans = ans === "true";
+        }
         if (ans && this.isAutoLambda(input)) {
             ans = this.reify(ans, new List());
         }
