@@ -40,7 +40,7 @@ var MULTI_ARG_MUTATOR = {
     // Then we add one sub-block for each item in the list.
     var connection = topBlock.getInput("STACK").connection;
     for (var i = 0; i < this.itemCount_; i++) {
-      var itemBlock = workspace.newBlock("lists_create_with_item");
+      var itemBlock = workspace.newBlock("_lists_create_with_item");
       itemBlock.initSvg();
       connection.connect(itemBlock.previousConnection);
       connection = itemBlock.nextConnection;
@@ -77,7 +77,7 @@ var MULTI_ARG_MUTATOR = {
     // Then we update the shape of our block (removing or adding inputs as necessary).
     // `this` refers to the main block.
     this.itemCount_ = connections.length;
-    this.updateShape_();
+    this.updateShape();
 
     // And finally we reconnect any child blocks.
     for (var i = 0; i < this.itemCount_; i++) {

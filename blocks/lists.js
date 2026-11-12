@@ -6,14 +6,25 @@ if (!blocks) {
 blocks = [...blocks, ...[
   {
     type: '_lists_create_with',
-    message0: 'list %1',
+    message0: '%1',
     args0: [
       {
-        type: 'input_value',
-        name: 'ADD0',
-      }
+        type: 'input_statement',
+        name: 'STACK',
+      },
     ],
-    output: "List",
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    mutator: 'list_mutator',
+  },
+  {
+    type: '_lists_create_with_item',
+    message0: 'new item',
+    args0: [
+    ],
+    previousStatement: null,
+    nextStatement: null,
     style: "lists_blocks",
     tooltip: '',
     helpUrl: '',
