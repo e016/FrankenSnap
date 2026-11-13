@@ -1,4 +1,4 @@
-const storageKey = 'mainWorkspace';
+const storageKey = 'FrankenSnapWorkspace';
 
 
 var save = function (workspace) {

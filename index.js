@@ -1,8 +1,20 @@
 function main() {
   // Set up UI elements and inject Blockly
-  const codeDiv = document.getElementById("generatedCode").firstChild;
+  const codeDiv = document.getElementById("generatedCode");
   const outputDiv = document.getElementById("output");
   const blocklyDiv = document.getElementById("blocklyDiv");
+
+  codeDiv.onchange = () => {
+    try {
+      Blockly.Events.disable();
+      Blockly.serialization.workspaces.load(JSON.parse(codeDiv.value), workspace, false);
+      Blockly.Events.enable();
+      runCode();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   registerFieldAngle();
   registerFieldColour();
   Blockly.common.defineBlocks(
@@ -67,7 +79,7 @@ function main() {
   
   const runCode = () => {
     let space = Blockly.serialization.workspaces.save(ws);
-    codeDiv.innerHTML = JSON.stringify(
+    codeDiv.value = JSON.stringify(
       space,
       null,
       2,
@@ -93,6 +105,7 @@ function main() {
               }
           }
       };*/
+    console.warn(space);
     stage.threads.toggleProcess(new BlockMorph(space.blocks.blocks[0]), sprite);
   };
   

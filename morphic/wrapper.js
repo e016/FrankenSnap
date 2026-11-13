@@ -61,8 +61,7 @@ function BlockMorph(block) {
   this.init(block);
 }
 BlockMorph.prototype.init = function (block) {
-  if (typeof block === "string") {
-  } else {
+  if (!(typeof block === "string" || isNil(block))) {
     this.selector = block.type || "";
     this.type = block.type;
     this.x = block.x;

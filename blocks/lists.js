@@ -23,7 +23,7 @@ blocks = [...blocks, ...[
   },
   {
     type: '_lists_create_with_item',
-    message0: 'new item',
+    message0: 'item',
     args0: [
     ],
     previousStatement: null,
@@ -31,7 +31,6 @@ blocks = [...blocks, ...[
     style: "lists_blocks",
     tooltip: '',
     helpUrl: '',
-    mutator: 'list_mutator',
   },
   {
     type: 'reportNewList',

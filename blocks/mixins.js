@@ -1,39 +1,37 @@
 var MULTI_ARG_MUTATOR = {
   saveExtraState: function () {
     return {
-      itemCount: this.itemCount,
+      itemCount_: this.itemCount_,
     };
   },
   loadExtraState: function (state) {
-    this.itemCount = state["itemCount"];
+    this.itemCount_ = state["itemCount_"];
     this.updateShape();
   },
   updateShape: function () {
-    for (let i = 1; i < this.itemCount; i++) {
+    for (let i = 1; i < this.itemCount_; i++) {
       if (!this.getInput("ADD" + i)) {
         this.appendValueInput("ADD" + i).setAriaLabelProvider(
           () => "value " + (i + 1),
         );
       }
     }
-    for (let i = this.itemCount; this.getInput("ADD" + i); i++) {
+    for (let i = this.itemCount_; this.getInput("ADD" + i); i++) {
       this.removeInput("ADD" + i);
     }
   },
   addConnection: function () {
-    this.itemCount++;
+    this.itemCount_++;
     this.updateShape();
   },
   removeConnection: function () {
-    if (this.itemCount > 1) {
-      this.itemCount--;
+    if (this.itemCount_ > 1) {
+      this.itemCount_--;
       this.updateShape();
     }
   },
   // These are the decompose and compose functions for the lists_create_with block.
   decompose: function (workspace) {
-    // This is a special sub-block that only gets created in the mutator UI.
-    // It acts as our "top block"
     var topBlock = workspace.newBlock("_lists_create_with");
     topBlock.initSvg();
 
@@ -60,6 +58,7 @@ var MULTI_ARG_MUTATOR = {
     var connections = [];
     while (itemBlock && !itemBlock.isInsertionMarker()) {
       // Ignore insertion markers!
+      console.log(itemBlock);
       connections.push(itemBlock.valueConnection_);
       itemBlock =
         itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
@@ -81,7 +80,26 @@ var MULTI_ARG_MUTATOR = {
 
     // And finally we reconnect any child blocks.
     for (var i = 0; i < this.itemCount_; i++) {
+      console.warn(connections, i);
       connections[i].reconnect(this, "ADD" + i);
+    }
+  },
+  saveConnections: function(topBlock) {
+    // First we get the first sub-block (which represents an input on our main block).
+    var itemBlock = topBlock.getInputTargetBlock('STACK');
+
+    // Then we go through and assign references to connections on our main block
+    // (input.connection.targetConnection) to properties on our sub blocks
+    // (itemBlock.valueConnection_).
+    var i = 0;
+    while (itemBlock) {
+      // `this` refers to the main block (which is being "mutated").
+      var input = this.getInput('ADD' + i);
+      // This is the important line of this function!
+      itemBlock.valueConnection_ = input && input.connection.targetConnection;
+      i++;
+      itemBlock = itemBlock.nextConnection &&
+          itemBlock.nextConnection.targetBlock();
     }
   },
 };
