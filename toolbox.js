@@ -242,6 +242,46 @@ var toolbox = {
             itemCount_: "1"
           }
         },
+        {
+          kind: 'block',
+          type: 'reportNumbers',
+          inputs: {
+            START: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "1"
+                }
+              }
+            },
+            END: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "10"
+                }
+              }
+            }
+          }
+        },
+        {
+          kind: 'block',
+          type: 'reportCONS',
+          inputs: {
+            CAR: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "",
+                }
+              }
+            },
+          }
+        },
+        {
+          kind: 'block',
+          type: 'reportCDR',
+        }
       ],
     },
   ],
