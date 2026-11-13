@@ -58,5 +58,17 @@ blocks = [
       style: "math_blocks",
       inputsInline: true,
     },
+    {
+      type: "reportJoinWords",
+      tooltip: "",
+      helpUrl: "",
+      message0: "join",
+      args0: [
+      ],
+      output: "String",
+      style: "math_blocks",
+      inputsInline: true,
+      multiArg: "lists_mutator",
+    },
   ],
 ];

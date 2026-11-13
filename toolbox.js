@@ -84,6 +84,10 @@ var toolbox = {
             }
           }
         },
+        {
+          kind: 'block',
+          type: 'xPosition',
+        },
       ],
     },
     {
@@ -227,6 +231,13 @@ var toolbox = {
         {
           kind: 'block',
           type: 'constantString',
+        },
+        {
+          kind: 'block',
+          type: 'reportJoinWords',
+          extraState: {
+            itemCount_: "2"
+          }
         },
       ],
     },
