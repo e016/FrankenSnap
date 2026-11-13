@@ -34,17 +34,14 @@ blocks = [...blocks, ...[
   },
   {
     type: 'reportNewList',
-    message0: 'list %1',
+    message0: 'list',
     args0: [
-      {
-        type: 'input_value',
-        name: 'ADD0',
-      }
     ],
     output: "List",
     style: "lists_blocks",
     tooltip: '',
     helpUrl: '',
+    inputsInline: true,
     multiArg: 'list_mutator',
   },
 ]];

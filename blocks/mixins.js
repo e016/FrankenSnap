@@ -1,23 +1,23 @@
 var MULTI_ARG_MUTATOR = {
   saveExtraState: function () {
     return {
-      itemCount_: this.itemCount_,
+      itemCount_: this.itemCount_ || 0,
     };
   },
   loadExtraState: function (state) {
-    this.itemCount_ = state["itemCount_"];
+    this.itemCount_ = state["itemCount_"] || 0;
     this.updateShape_();
   },
   updateShape_: function () {
-    for (let i = 1; i < this.itemCount_; i++) {
-      if (!this.getInput("ADD" + i)) {
-        this.appendValueInput("ADD" + i).setAriaLabelProvider(
+    for (let i = 0; i < this.itemCount_; i++) {
+      if (!this.getInput("%m1_" + i)) {
+        this.appendValueInput("%m1_" + i).setAriaLabelProvider(
           () => "value " + (i + 1),
         );
       }
     }
-    for (let i = this.itemCount_; this.getInput("ADD" + i); i++) {
-      this.removeInput("ADD" + i);
+    for (let i = this.itemCount_; this.getInput("%m1_" + i); i++) {
+      this.removeInput("%m1_" + i);
     }
   },
   addConnection: function () {
@@ -44,32 +44,6 @@ var MULTI_ARG_MUTATOR = {
       connection = itemBlock.nextConnection;
     };
 
-    workspace.options.toolbox = {
-  kind: 'categoryToolbox',
-  contents: [
-    {
-      kind: 'category',
-      name: 'Motion',
-      categorystyle: 'motion_category',
-      contents: [
-        {
-          kind: 'block',
-          type: 'forward',
-          inputs: {
-            STEPS: {
-              shadow: {
-                type: "constantNum",
-                fields: {
-                  NUM: "10",
-                },
-              },
-            }
-          }
-        },
-      ]
-    }
-  ]};
-
     // And finally we have to return the top-block.
     return topBlock;
   },
@@ -92,7 +66,7 @@ var MULTI_ARG_MUTATOR = {
     // Then we disconnect any children where the sub-block associated with that
     // child has been deleted/removed from the stack.
     for (var i = 0; i < this.itemCount_; i++) {
-      var connection = this.getInput("ADD" + i).connection.targetConnection;
+      var connection = this.getInput("%m1_" + i)?.connection?.targetConnection;
       if (connection && connections.indexOf(connection) == -1) {
         connection.disconnect();
       }
@@ -106,7 +80,7 @@ var MULTI_ARG_MUTATOR = {
     // And finally we reconnect any child blocks.
     for (var i = 0; i < this.itemCount_; i++) {
       if (connections[i]) {
-        connections[i].reconnect(this, "ADD" + i);
+        connections[i].reconnect(this, "%m1_" + i);
       }
     }
   },
@@ -120,7 +94,7 @@ var MULTI_ARG_MUTATOR = {
     var i = 0;
     while (itemBlock) {
       // `this` refers to the main block (which is being "mutated").
-      var input = this.getInput('ADD' + i);
+      var input = this.getInput('%m1_' + i);
       // This is the important line of this function!
       itemBlock.valueConnection_ = input && input.connection.targetConnection;
       i++;
