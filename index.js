@@ -21,19 +21,31 @@ function main() {
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );
 
-  Blockly.Extensions.registerMutator(
+  /*Blockly.Extensions.registerMutator(
     'list_mutator', 
     MULTI_ARG_MUTATOR, 
     function() { this.itemCount = 1; }
-  );
+  );*/
 
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
     Blockly.Blocks[type].init = function (...args) {
-      if (blocks.find((e) => e.type === this.type).output) {
+      let returnVal = originalBlockFun.call(this, ...args);
+      if (blocks.find((e) => e.type === this.type)?.output) {
         this.data = "REPORTER"
       };
-      return originalBlockFun.call(this, ...args);
+      if (blocks.find((e) => e.type === this.type)?.mutator) {
+        this.setMutator(
+          new Blockly.icons.MutatorIcon(['_lists_create_with_item'], this),
+        )
+      }
+      return returnVal;
+    };
+    if (blocks.find((e) => e.type === type)?.multiArg) {
+      console.log(blocks.find((e) => e.type === type));
+      Object.keys(MULTI_ARG_MUTATOR).forEach((key) => {
+        Blockly.Blocks[type][key] = MULTI_ARG_MUTATOR[key]
+      });
     }
   })
   

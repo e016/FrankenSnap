@@ -42,7 +42,33 @@ var MULTI_ARG_MUTATOR = {
       itemBlock.initSvg();
       connection.connect(itemBlock.previousConnection);
       connection = itemBlock.nextConnection;
+    };
+
+    workspace.options.toolbox = {
+  kind: 'categoryToolbox',
+  contents: [
+    {
+      kind: 'category',
+      name: 'Motion',
+      categorystyle: 'motion_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'forward',
+          inputs: {
+            STEPS: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "10",
+                },
+              },
+            }
+          }
+        },
+      ]
     }
+  ]};
 
     // And finally we have to return the top-block.
     return topBlock;

@@ -68,6 +68,7 @@ BlockMorph.prototype.init = function (block) {
     this.y = block.y;
     this.id = block.id;
     this.data = block.data || null;
+    this.extraState = block.extraState || {};
     this.next = null;
     if (block.next) {
       this.next = new BlockMorph(block.next.block);

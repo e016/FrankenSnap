@@ -227,6 +227,10 @@ var toolbox = {
           kind: 'block',
           type: 'reportNewList'
         },
+        {
+          kind: 'block',
+          type: 'lists_create_with'
+        },
       ],
     },
   ],

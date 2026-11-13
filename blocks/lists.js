@@ -45,6 +45,6 @@ blocks = [...blocks, ...[
     style: "lists_blocks",
     tooltip: '',
     helpUrl: '',
-    mutator: 'list_mutator',
+    multiArg: 'list_mutator',
   },
 ]];
