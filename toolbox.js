@@ -237,7 +237,10 @@ var toolbox = {
       contents: [
         {
           kind: 'block',
-          type: 'reportNewList'
+          type: 'reportNewList',
+          extraState: {
+            itemCount_: "1"
+          }
         },
       ],
     },
