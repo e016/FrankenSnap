@@ -59,6 +59,31 @@ blocks = [...blocks, ...[
     tooltip: '',
     helpUrl: '',
   },
+  {
+    type: 'frankenSnapLogo1',
+    message0: 'Franken %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'SNAP',
+      },
+    ],
+    previousStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'frankenSnapLogo2',
+    message0: 'Snap!',
+    args0: [
+    ],
+    output: null,
+    nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
 ]];
 
 

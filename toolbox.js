@@ -84,10 +84,6 @@ var toolbox = {
             }
           }
         },
-        {
-          kind: 'block',
-          type: 'constantNum',
-        },
       ],
     },
     {
@@ -205,6 +201,14 @@ var toolbox = {
             }
           }
         },
+        {
+          kind: 'block',
+          type: 'frankenSnapLogo1',
+        },
+        {
+          kind: 'block',
+          type: 'frankenSnapLogo2',
+        },
       ],
     },
     {
@@ -215,6 +219,14 @@ var toolbox = {
         {
           kind: 'block',
           type: 'constantBoolean',
+        },
+        {
+          kind: 'block',
+          type: 'constantNum',
+        },
+        {
+          kind: 'block',
+          type: 'constantString',
         },
       ],
     },

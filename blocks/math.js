@@ -17,7 +17,7 @@ blocks = [
         },
       ],
       output: "String",
-      style: "looks_blocks",
+      style: "math_blocks",
       tooltip: '',
       helpUrl: '',
     },
