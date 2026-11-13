@@ -21,6 +21,12 @@ function IDE_Morph() {
   // nothing!
 }
 
+function SyntaxElementMorph() {
+  // nothing!
+}
+
+SyntaxElementMorph.prototype.fontSize = 14;
+
 function SpriteIconMorph() {
   // nothing!
 }
@@ -30,10 +36,6 @@ function CommandSlotMorph() {
 }
 
 function ReporterSlotMorph() {
-  // nothing!
-}
-
-function RingMorph() {
   // nothing!
 }
 
@@ -62,14 +64,17 @@ CSlotMorph.prototype.parentThatIsA = function () {
 };
 
 function BlockMorph(block) {
-  if (typeof block === "string") {
-  } else {
+  this.init(block);
+}
+BlockMorph.prototype.init = function (block) {
+  if (!(typeof block === "string" || isNil(block))) {
     this.selector = block.type || "";
     this.type = block.type;
     this.x = block.x;
     this.y = block.y;
     this.id = block.id;
     this.data = block.data || null;
+    this.extraState = block.extraState || {};
     this.next = null;
     if (block.next) {
       this.next = new BlockMorph(block.next.block);
@@ -77,20 +82,44 @@ function BlockMorph(block) {
     }
     this.myInputs = block.inputs || {};
     this.fields = block.fields || {};
+    let lastMultiArgId = -1;
     Object.keys(this.myInputs).forEach((key) => {
+      let isMultiArg = key.startsWith("%m");
+      let currentMultiArgId = key.split("_")[0].split("m")[1];
+      let currentMultiArgInput = +key.split("_")[1];
+      if (isMultiArg) {
+        if (+currentMultiArgInput > 0) {
+          this.myInputs[key] = null;
+          return;
+        }
+        if (currentMultiArgId != lastMultiArgId) {
+          lastMultiArgId = currentMultiArgId;
+          this.myInputs[key] = new MultiArgMorph(
+            Object.keys(this.myInputs)
+              .filter((k) => k.startsWith("%m"))
+              .map((k) => this.myInputs[k]),
+          );
+          return;
+        }
+      }
       let value = this.myInputs[key];
       let blockKey = value.block ? "block" : "shadow";
       let block = new BlockMorph(value[blockKey]);
-      this.myInputs[key][blockKey] =
+      value[blockKey] =
         block.data === "REPORTER" ? block : new CSlotMorph(block);
-      this.myInputs[key][blockKey].parent = this;
+      value[blockKey].parent = this;
     });
-    this.cachedInputs = Object.keys(this.myInputs).map((key) => {
-      let blockKey = this.myInputs[key].block ? "block" : "shadow";
-      return this.myInputs[key][blockKey];
-    });
+    this.cachedInputs = Object.keys(this.myInputs)
+      .filter((key) => this.myInputs[key])
+      .map((key) => {
+        if (this.myInputs[key] instanceof MultiArgMorph) {
+          return this.myInputs[key];
+        }
+        let blockKey = this.myInputs[key].block ? "block" : "shadow";
+        return this.myInputs[key][blockKey];
+      });
   }
-}
+};
 BlockMorph.prototype.inputs = function () {
   return this.cachedInputs;
 };
@@ -137,6 +166,45 @@ BlockMorph.prototype.show = function () {
   // nothing
 };
 
+// MultiArgMorph
+
+function MultiArgMorph(inputs) {
+  this.myInputs = inputs;
+  this.cachedInputs = Object.keys(this.myInputs)
+    .filter((key) => this.myInputs[key])
+    .map((key) => {
+      if (this.myInputs[key] instanceof MultiArgMorph) {
+        return this.myInputs[key];
+      }
+      let blockKey = this.myInputs[key].block ? "block" : "shadow";
+      return this.myInputs[key][blockKey];
+    });
+}
+
+MultiArgMorph.prototype.inputs = function () {
+  return this.cachedInputs;
+};
+
+// RingMorph
+
+RingMorph.prototype = new BlockMorph();
+RingMorph.prototype.constructor = RingMorph;
+RingMorph.uber = BlockMorph.prototype;
+
+// BooleanSlotMorph preferences settings
+
+RingMorph.prototype.isTernary = false;
+
+// BooleanSlotMorph instance creation:
+
+function RingMorph(block) {
+  this.init(block);
+}
+
+RingMorph.prototype.init = function (block) {
+  RingMorph.uber.init.call(this, block);
+};
+
 // SpriteMorph monkeypatching
 
 SpriteMorph.prototype.allGenericHatBlocks = function () {
@@ -178,7 +246,7 @@ BooleanSlotMorph.prototype.init = function (initialValue) {
 };
 
 BooleanSlotMorph.prototype.toString = function (initialValue) {
-  return "a BooleanSlotMorph()"
+  return "a BooleanSlotMorph()";
 };
 
 BooleanSlotMorph.prototype.fixLayout = function () {

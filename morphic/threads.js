@@ -991,9 +991,10 @@ Process.prototype.evaluateContext = function () {
         return this.evaluateSequence(exp);
     }
     // TODO: DO THIS
-    /*(if (exp instanceof MultiArgMorph) {
+    if (exp instanceof MultiArgMorph) {
         return this.evaluateMultiSlot(exp, exp.inputs().length);
     }
+    /*
     if (exp instanceof ArgLabelMorph) {
         return this.evaluateArgLabel(exp);
     }*/
@@ -1297,6 +1298,25 @@ Process.prototype.evaluateArgLabel = function (argLabel) {
     }
 };
 
+Process.prototype.evaluateBlocklyInput = function (input) {
+    // private
+    // use this instead of input.evaluate()
+    var ans = Object.values(input.fields)[0];
+    if (input.type === "constantColour") {
+        ans = Color.hexToColor(ans);
+    }
+    if (input.type === "constantNumber") {
+        ans = +ans;
+    }
+    if (input.type === "constantBoolean") {
+        ans = ans === "true";
+    }
+    if (ans && this.isAutoLambda(input)) {
+        ans = this.reify(ans, new List());
+    }
+    return ans;
+}
+
 Process.prototype.evaluateInput = function (input) {
     // evaluate the input unless it is bound to an implicit parameter
     var ans;
@@ -1312,19 +1332,7 @@ Process.prototype.evaluateInput = function (input) {
             ans = this.context.variables.getVar(input.bindingID);
         }
     } else {
-        ans = Object.values(input.fields)[0];
-        if (input.type === "constantColour") {
-            ans = Color.hexToColor(ans);
-        }
-        if (input.type === "constantNumber") {
-            ans = +ans;
-        }
-        if (input.type === "constantBoolean") {
-            ans = ans === "true";
-        }
-        if (ans && this.isAutoLambda(input)) {
-            ans = this.reify(ans, new List());
-        }
+        ans = this.evaluateBlocklyInput(input);
 
     }
     this.returnValueToParentContext(ans);
@@ -1457,7 +1465,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                 break;
             }
         } else {
-            if (/*exp instanceof MultiArgMorph || exp instanceof ArgLabelMorph ||*/
+            if (exp instanceof MultiArgMorph || /*exp instanceof ArgLabelMorph ||*/
                     exp instanceof BlockMorph) {
                  this.pushContext(exp, outer);
                  break;
@@ -1474,10 +1482,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                         ans = this.context.variables.getVar(exp.bindingID);
                     }
                 } else {
-                    ans = exp.evaluate();
-                    if (ans && this.isAutoLambda(exp)) {
-                        ans = this.reify(ans, new List());
-                    }
+                    ans = this.evaluateBlocklyInput(exp)
                 }
                 this.context.addInput(ans);
             }
@@ -3265,7 +3270,7 @@ Process.prototype.doIfElse = function () {
     var args = this.context.inputs,
         outer = this.context.outerContext, // for tail call elimination
         isCustomBlock = this.context.isCustomBlock;
-
+    console.warn(args);
     this.popContext();
     if (args[0]) {
         if (args[1]) {

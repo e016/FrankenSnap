@@ -1,17 +1,3 @@
-/**
- * @license
- * Copyright 2023 Google LLC
- * SPDX-License-Identifier: Apache-2.0
- */
-
-/*
-This toolbox contains nearly every single built-in block that Blockly offers,
-in addition to the custom block 'add_text' this sample app adds.
-You probably don't need every single block, and should consider either rewriting
-your toolbox from scratch, or carefully choosing whether you need each block
-listed here.
-*/
-
 var toolbox = {
   kind: 'categoryToolbox',
   contents: [
@@ -97,10 +83,6 @@ var toolbox = {
               },
             }
           }
-        },
-        {
-          kind: 'block',
-          type: 'constantNum',
         },
       ],
     },
@@ -219,6 +201,14 @@ var toolbox = {
             }
           }
         },
+        {
+          kind: 'block',
+          type: 'frankenSnapLogo1',
+        },
+        {
+          kind: 'block',
+          type: 'frankenSnapLogo2',
+        },
       ],
     },
     {
@@ -230,6 +220,68 @@ var toolbox = {
           kind: 'block',
           type: 'constantBoolean',
         },
+        {
+          kind: 'block',
+          type: 'constantNum',
+        },
+        {
+          kind: 'block',
+          type: 'constantString',
+        },
+      ],
+    },
+    {
+      kind: 'category',
+      name: 'Lists',
+      categorystyle: 'lists_category',
+      contents: [
+        {
+          kind: 'block',
+          type: 'reportNewList',
+          extraState: {
+            itemCount_: "1"
+          }
+        },
+        {
+          kind: 'block',
+          type: 'reportNumbers',
+          inputs: {
+            START: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "1"
+                }
+              }
+            },
+            END: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "10"
+                }
+              }
+            }
+          }
+        },
+        {
+          kind: 'block',
+          type: 'reportCONS',
+          inputs: {
+            CAR: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "",
+                }
+              }
+            },
+          }
+        },
+        {
+          kind: 'block',
+          type: 'reportCDR',
+        }
       ],
     },
   ],

@@ -1,21 +1,52 @@
 function main() {
   // Set up UI elements and inject Blockly
-  const codeDiv = document.getElementById("generatedCode").firstChild;
+  const codeDiv = document.getElementById("generatedCode");
   const outputDiv = document.getElementById("output");
   const blocklyDiv = document.getElementById("blocklyDiv");
+
+  codeDiv.onchange = () => {
+    try {
+      Blockly.Events.disable();
+      Blockly.serialization.workspaces.load(JSON.parse(codeDiv.value), workspace, false);
+      Blockly.Events.enable();
+      runCode();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   registerFieldAngle();
   registerFieldColour();
   Blockly.common.defineBlocks(
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );
 
+  /*Blockly.Extensions.registerMutator(
+    'list_mutator', 
+    MULTI_ARG_MUTATOR, 
+    function() { this.itemCount = 1; }
+  );*/
+
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
+    let hasMutator = blocks.find((e) => e.type === type)?.multiArg;
     Blockly.Blocks[type].init = function (...args) {
-      if (blocks.find((e) => e.type === this.type).output) {
+      let returnVal = originalBlockFun.call(this, ...args);
+      if (blocks.find((e) => e.type === this.type)?.output) {
         this.data = "REPORTER"
       };
-      return originalBlockFun.call(this, ...args);
+      if (hasMutator) {
+        this.setMutator(
+          new Blockly.icons.MutatorIcon(['_lists_create_with_item'], this),
+        )
+      }
+      return returnVal;
+    };
+    if (hasMutator) {
+      console.log(blocks.find((e) => e.type === type));
+      Object.keys(MULTI_ARG_MUTATOR).forEach((key) => {
+        Blockly.Blocks[type][key] = MULTI_ARG_MUTATOR[key]
+      });
     }
   })
   
@@ -61,7 +92,7 @@ function main() {
   
   const runCode = () => {
     let space = Blockly.serialization.workspaces.save(ws);
-    codeDiv.innerHTML = JSON.stringify(
+    codeDiv.value = JSON.stringify(
       space,
       null,
       2,
@@ -87,6 +118,7 @@ function main() {
               }
           }
       };*/
+    console.warn(space);
     stage.threads.toggleProcess(new BlockMorph(space.blocks.blocks[0]), sprite);
   };
   
