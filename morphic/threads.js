@@ -1052,7 +1052,6 @@ Process.prototype.evaluateBlock = function (block, argCount) {
             rcvr = this;
         }
         if (this.isCatchingErrors) {
-            console.warn(selector);
             try {
                 this.returnValueToParentContext(
                     rcvr[selector].apply(rcvr, inputs)

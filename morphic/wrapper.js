@@ -85,17 +85,20 @@ BlockMorph.prototype.init = function (block) {
     let lastMultiArgId = -1;
     Object.keys(this.myInputs).forEach((key) => {
       let isMultiArg = key.startsWith("%m");
-      let currentMultiArgId = (key).split("_")[0].split("m")[1];
-      let currentMultiArgInput = +(key.split("_")[1]);
+      let currentMultiArgId = key.split("_")[0].split("m")[1];
+      let currentMultiArgInput = +key.split("_")[1];
       if (isMultiArg) {
-        console.warn(key.split("_")[1])
         if (+currentMultiArgInput > 0) {
           this.myInputs[key] = null;
           return;
         }
         if (currentMultiArgId != lastMultiArgId) {
           lastMultiArgId = currentMultiArgId;
-          this.myInputs[key] = new MultiArgMorph(Object.keys(this.myInputs).filter((k) => k.startsWith("%m")).map(k => this.myInputs[k]))
+          this.myInputs[key] = new MultiArgMorph(
+            Object.keys(this.myInputs)
+              .filter((k) => k.startsWith("%m"))
+              .map((k) => this.myInputs[k]),
+          );
           return;
         }
       }
@@ -106,16 +109,17 @@ BlockMorph.prototype.init = function (block) {
         block.data === "REPORTER" ? block : new CSlotMorph(block);
       value[blockKey].parent = this;
     });
-    this.cachedInputs = Object.keys(this.myInputs).filter(key => this.myInputs[key]).map((key) => {
-      if (this.myInputs[key] instanceof MultiArgMorph) {
-        return this.myInputs[key];
-      }
-      let blockKey = this.myInputs[key].block ? "block" : "shadow";
-      return this.myInputs[key][blockKey];
-    });
-    console.log(this);
+    this.cachedInputs = Object.keys(this.myInputs)
+      .filter((key) => this.myInputs[key])
+      .map((key) => {
+        if (this.myInputs[key] instanceof MultiArgMorph) {
+          return this.myInputs[key];
+        }
+        let blockKey = this.myInputs[key].block ? "block" : "shadow";
+        return this.myInputs[key][blockKey];
+      });
   }
-}
+};
 BlockMorph.prototype.inputs = function () {
   return this.cachedInputs;
 };
@@ -166,13 +170,15 @@ BlockMorph.prototype.show = function () {
 
 function MultiArgMorph(inputs) {
   this.myInputs = inputs;
-  this.cachedInputs = Object.keys(this.myInputs).filter(key => this.myInputs[key]).map((key) => {
-    if (this.myInputs[key] instanceof MultiArgMorph) {
-      return this.myInputs[key];
-    }
-    let blockKey = this.myInputs[key].block ? "block" : "shadow";
-    return this.myInputs[key][blockKey];
-  });
+  this.cachedInputs = Object.keys(this.myInputs)
+    .filter((key) => this.myInputs[key])
+    .map((key) => {
+      if (this.myInputs[key] instanceof MultiArgMorph) {
+        return this.myInputs[key];
+      }
+      let blockKey = this.myInputs[key].block ? "block" : "shadow";
+      return this.myInputs[key][blockKey];
+    });
 }
 
 MultiArgMorph.prototype.inputs = function () {
@@ -196,8 +202,8 @@ function RingMorph(block) {
 }
 
 RingMorph.prototype.init = function (block) {
-  RingMorph.uber.init.call(this, block)
-}
+  RingMorph.uber.init.call(this, block);
+};
 
 // SpriteMorph monkeypatching
 
@@ -240,7 +246,7 @@ BooleanSlotMorph.prototype.init = function (initialValue) {
 };
 
 BooleanSlotMorph.prototype.toString = function (initialValue) {
-  return "a BooleanSlotMorph()"
+  return "a BooleanSlotMorph()";
 };
 
 BooleanSlotMorph.prototype.fixLayout = function () {
