@@ -6,6 +6,36 @@ blocks = [
   ...blocks,
   ...[
     {
+      type: 'constantString',
+      message0: '%1',
+      args0: [
+        {
+          type: 'field_input',
+          name: 'STRING',
+          text: '',
+          spellcheck: false,
+        },
+      ],
+      output: "String",
+      style: "looks_blocks",
+      tooltip: '',
+      helpUrl: '',
+    },
+    {
+      type: 'constantNum',
+      message0: '%1',
+      args0: [
+        {
+          type: 'field_number',
+          name: 'NUM',
+        },
+      ],
+      output: "Number",
+      style: "math_blocks",
+      tooltip: '',
+      helpUrl: '',
+    },
+    {
       type: "constantBoolean",
       tooltip: "",
       helpUrl: "",

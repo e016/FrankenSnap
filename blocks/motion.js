@@ -4,20 +4,7 @@ if (!blocks) {
 }
 
 blocks = [...blocks, ...[
-  {
-    type: 'constantNum',
-    message0: '%1',
-    args0: [
-      {
-        type: 'field_number',
-        name: 'NUM',
-      },
-    ],
-    output: "Number",
-    style: "motion_blocks",
-    tooltip: '',
-    helpUrl: '',
-  },
+  
   {
     type: 'constantDegrees',
     message0: '%1',

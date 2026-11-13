@@ -5,22 +5,6 @@ if (!blocks) {
 
 blocks = [...blocks, ...[
   {
-    type: 'constantString',
-    message0: '%1',
-    args0: [
-      {
-        type: 'field_input',
-        name: 'STRING',
-        text: '',
-        spellcheck: false,
-      },
-    ],
-    output: "String",
-    style: "looks_blocks",
-    tooltip: '',
-    helpUrl: '',
-  },
-  {
     type: 'bubble',
     message0: 'say %1',
     args0: [

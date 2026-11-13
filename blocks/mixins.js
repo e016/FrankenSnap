@@ -58,7 +58,6 @@ var MULTI_ARG_MUTATOR = {
     var connections = [];
     while (itemBlock && !itemBlock.isInsertionMarker()) {
       // Ignore insertion markers!
-      console.log(itemBlock);
       connections.push(itemBlock.valueConnection_);
       itemBlock =
         itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
@@ -80,8 +79,9 @@ var MULTI_ARG_MUTATOR = {
 
     // And finally we reconnect any child blocks.
     for (var i = 0; i < this.itemCount_; i++) {
-      console.warn(connections, i);
-      connections[i].reconnect(this, "ADD" + i);
+      if (connections[i]) {
+        connections[i].reconnect(this, "ADD" + i);
+      }
     }
   },
   saveConnections: function(topBlock) {
