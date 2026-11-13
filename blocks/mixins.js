@@ -6,9 +6,9 @@ var MULTI_ARG_MUTATOR = {
   },
   loadExtraState: function (state) {
     this.itemCount_ = state["itemCount_"];
-    this.updateShape();
+    this.updateShape_();
   },
-  updateShape: function () {
+  updateShape_: function () {
     for (let i = 1; i < this.itemCount_; i++) {
       if (!this.getInput("ADD" + i)) {
         this.appendValueInput("ADD" + i).setAriaLabelProvider(
@@ -22,12 +22,12 @@ var MULTI_ARG_MUTATOR = {
   },
   addConnection: function () {
     this.itemCount_++;
-    this.updateShape();
+    this.updateShape_();
   },
   removeConnection: function () {
     if (this.itemCount_ > 1) {
       this.itemCount_--;
-      this.updateShape();
+      this.updateShape_();
     }
   },
   // These are the decompose and compose functions for the lists_create_with block.
@@ -101,7 +101,7 @@ var MULTI_ARG_MUTATOR = {
     // Then we update the shape of our block (removing or adding inputs as necessary).
     // `this` refers to the main block.
     this.itemCount_ = connections.length;
-    this.updateShape();
+    this.updateShape_();
 
     // And finally we reconnect any child blocks.
     for (var i = 0; i < this.itemCount_; i++) {

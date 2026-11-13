@@ -29,19 +29,20 @@ function main() {
 
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
+    let hasMutator = blocks.find((e) => e.type === type)?.multiArg;
     Blockly.Blocks[type].init = function (...args) {
       let returnVal = originalBlockFun.call(this, ...args);
       if (blocks.find((e) => e.type === this.type)?.output) {
         this.data = "REPORTER"
       };
-      if (blocks.find((e) => e.type === this.type)?.mutator) {
+      if (hasMutator) {
         this.setMutator(
           new Blockly.icons.MutatorIcon(['_lists_create_with_item'], this),
         )
       }
       return returnVal;
     };
-    if (blocks.find((e) => e.type === type)?.multiArg) {
+    if (hasMutator) {
       console.log(blocks.find((e) => e.type === type));
       Object.keys(MULTI_ARG_MUTATOR).forEach((key) => {
         Blockly.Blocks[type][key] = MULTI_ARG_MUTATOR[key]
