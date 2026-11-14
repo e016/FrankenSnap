@@ -59,6 +59,27 @@ blocks = [
       inputsInline: true,
     },
     {
+      type: "reportDifference",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1 - %2",
+      args0: [
+        {
+          type: 'input_value',
+          name: 'A',
+          check: 'Number',
+        },
+        {
+          type: 'input_value',
+          name: 'B',
+          check: 'Number',
+        },
+      ],
+      output: "Number",
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
       type: "reportJoinWords",
       tooltip: "",
       helpUrl: "",

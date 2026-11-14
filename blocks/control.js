@@ -40,6 +40,25 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'doForever',
+    message0: 'forever %1 %2',
+    args0: [
+      {
+        type: 'input_dummy',
+        name: 'DUMMY',
+      },
+      {
+        type: 'input_statement',
+        name: 'ACTION',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'doRepeat',
     message0: 'repeat %1 %2',
     args0: [

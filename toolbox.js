@@ -207,6 +207,10 @@ var toolbox = {
         },
         {
           kind: 'block',
+          type: 'doForever',
+        },
+        {
+          kind: 'block',
           type: 'frankenSnapLogo1',
         },
         {
@@ -231,6 +235,10 @@ var toolbox = {
         {
           kind: 'block',
           type: 'constantString',
+        },
+        {
+          kind: 'block',
+          type: 'reportDifference',
         },
         {
           kind: 'block',
