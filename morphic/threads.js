@@ -1592,7 +1592,7 @@ Process.prototype.variableError = function (varName) {
 
 // Process Lambda primitives
 
-Process.prototype.reify = function (topBlock, parameterNames, isCustomBlock) {
+Process.prototype.reify = function (topBlock, parameterNames = new List([]), isCustomBlock) {
     var context = new Context(
             null,
             null,
@@ -1693,7 +1693,7 @@ Process.prototype.evaluate = function (
         return this.evaluate(
             context.fullCopy().reify(),
             new List(),
-            context instanceof CommandBlockMorph
+            (context instanceof BlockMorph && context.type !== "REPORTER") //context instanceof CommandBlockMorph
         );
     }
     if (!(context instanceof Context)) {
@@ -1729,7 +1729,7 @@ Process.prototype.evaluate = function (
     runnable.isCustomCommand = isCommand; // for short-circuiting HTTP requests
     this.context.parentContext = runnable;
 
-    if (context.expression instanceof ReporterBlockMorph) {
+    if (context.expression.data === "REPORTER") {
         // auto-"warp" nested reporters
         this.readyToYield = (this.currentTime - this.lastYield > this.timeout);
     }
@@ -1790,7 +1790,7 @@ Process.prototype.evaluate = function (
         }
     }
 
-    if (runnable.expression instanceof CommandBlockMorph) {
+    if ((runnable.expression instanceof BlockMorph && runnable.expression.type !== "REPORTER") ) { //runnable.expression instanceof CommandBlockMorph) {
         runnable.expression = runnable.expression.blockSequence();
         if (!isCommand) {
             if (caller) {
@@ -10494,6 +10494,7 @@ Context.prototype.changed = function () {
 };
 
 Context.prototype.image = function () {
+    return new Morph().fullImage();
     var ring = this.toBlock();
     return ring.doWithAlpha(1, () => ring.fullImage());
 };

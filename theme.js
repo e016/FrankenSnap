@@ -23,7 +23,7 @@ Blockly.Theme.defineTheme("SnapTheme", {
     sensing_category: {
       colour: "#0494dc",
     },
-    data_category: {
+    variables_category: {
       colour: "#f3761d",
     },
     lists_category: {
@@ -69,7 +69,7 @@ Blockly.Theme.defineTheme("SnapTheme", {
       colourSecondary: "#0376b0",
       colourTertiary: "#037bb7"
     },
-    data_blocks: {
+    variables_blocks: {
       colourPrimary: "#f3761d",
       colourSecondary: "#c25e17",
       colourTertiary: "#ca6218"

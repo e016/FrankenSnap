@@ -1,14 +1,14 @@
 var toolbox = {
-  kind: 'categoryToolbox',
+  kind: "categoryToolbox",
   contents: [
     {
-      kind: 'category',
-      name: 'Motion',
-      categorystyle: 'motion_category',
+      kind: "category",
+      name: "Motion",
+      categorystyle: "motion_category",
       contents: [
         {
-          kind: 'block',
-          type: 'forward',
+          kind: "block",
+          type: "forward",
           inputs: {
             STEPS: {
               shadow: {
@@ -17,12 +17,12 @@ var toolbox = {
                   NUM: "10",
                 },
               },
-            }
-          }
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'turn',
+          kind: "block",
+          type: "turn",
           inputs: {
             DEGREES: {
               shadow: {
@@ -31,12 +31,12 @@ var toolbox = {
                   NUM: "15",
                 },
               },
-            }
-          }
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'turnLeft',
+          kind: "block",
+          type: "turnLeft",
           inputs: {
             DEGREES: {
               shadow: {
@@ -45,12 +45,12 @@ var toolbox = {
                   NUM: "15",
                 },
               },
-            }
-          }
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'gotoXY',
+          kind: "block",
+          type: "gotoXY",
           inputs: {
             X: {
               shadow: {
@@ -67,12 +67,12 @@ var toolbox = {
                   NUM: "0",
                 },
               },
-            }
-          }
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'setHeading',
+          kind: "block",
+          type: "setHeading",
           inputs: {
             DEGREES: {
               shadow: {
@@ -81,226 +81,246 @@ var toolbox = {
                   NUM: "90",
                 },
               },
-            }
-          }
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'xPosition',
+          kind: "block",
+          type: "xPosition",
+        },
+        {
+          kind: "block",
+          type: "yPosition",
+        },
+        {
+          kind: "block",
+          type: "direction",
         },
       ],
     },
     {
-      kind: 'category',
-      name: 'Looks',
-      categorystyle: 'looks_category',
+      kind: "category",
+      name: "Looks",
+      categorystyle: "looks_category",
       contents: [
         {
-          kind: 'block',
-          type: 'bubble',
+          kind: "block",
+          type: "bubble",
           inputs: {
             MESSAGE: {
               shadow: {
                 type: "constantString",
                 fields: {
-                  STRING: "Hello!"
-                }
-              }
-            }
-          }
+                  STRING: "Hello!",
+                },
+              },
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'doThink',
+          kind: "block",
+          type: "doThink",
           inputs: {
             MESSAGE: {
               shadow: {
                 type: "constantString",
                 fields: {
-                  STRING: "Hmm..."
-                }
-              }
-            }
-          }
+                  STRING: "Hmm...",
+                },
+              },
+            },
+          },
         },
       ],
     },
     {
-      kind: 'category',
-      name: 'Sound',
-      categorystyle: 'sound_category',
-      contents: [
-      ],
+      kind: "category",
+      name: "Sound",
+      categorystyle: "sound_category",
+      contents: [],
     },
     {
-      kind: 'category',
-      name: 'Pen',
-      categorystyle: 'pen_category',
+      kind: "category",
+      name: "Pen",
+      categorystyle: "pen_category",
       contents: [
         {
-          kind: 'block',
-          type: 'clear',
+          kind: "block",
+          type: "clear",
         },
         {
-          kind: 'block',
-          type: 'down',
+          kind: "block",
+          type: "down",
         },
         {
-          kind: 'block',
-          type: 'up',
+          kind: "block",
+          type: "up",
         },
         {
-          kind: 'block',
-          type: 'setColor',
+          kind: "block",
+          type: "setColor",
           inputs: {
             COLOUR: {
               shadow: {
                 type: "constantColour",
                 fields: {
-                  COLOUR: "#911a44"
-                }
-              }
-            }
-          }
+                  COLOUR: "#911a44",
+                },
+              },
+            },
+          },
         },
       ],
     },
     {
-      kind: 'sep',
+      kind: "sep",
     },
     {
-      kind: 'category',
-      name: 'Control',
-      categorystyle: 'control_category',
+      kind: "category",
+      name: "Control",
+      categorystyle: "control_category",
       contents: [
         {
-          kind: 'block',
-          type: 'doWarp'
+          kind: "block",
+          type: "doWarp",
         },
         {
-          kind: 'block',
-          type: 'doWait',
+          kind: "block",
+          type: "doWait",
           inputs: {
             SECONDS: {
               shadow: {
                 type: "constantNum",
                 fields: {
-                  NUM: "1"
-                }
-              }
-            }
-          }
+                  NUM: "1",
+                },
+              },
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'doRepeat',
+          kind: "block",
+          type: "doRepeat",
           inputs: {
             TIMES: {
               shadow: {
                 type: "constantNum",
                 fields: {
-                  NUM: "10"
-                }
-              }
-            }
-          }
+                  NUM: "10",
+                },
+              },
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'doForever',
+          kind: "block",
+          type: "doForever",
         },
         {
-          kind: 'block',
-          type: 'frankenSnapLogo1',
-        },
-        {
-          kind: 'block',
-          type: 'frankenSnapLogo2',
-        },
-      ],
-    },
-    {
-      kind: 'category',
-      name: 'Operators',
-      categorystyle: 'math_category',
-      contents: [
-        {
-          kind: 'block',
-          type: 'constantBoolean',
-        },
-        {
-          kind: 'block',
-          type: 'constantNum',
-        },
-        {
-          kind: 'block',
-          type: 'constantString',
-        },
-        {
-          kind: 'block',
-          type: 'reportDifference',
-        },
-        {
-          kind: 'block',
-          type: 'reportJoinWords',
-          extraState: {
-            itemCount_: "2"
-          }
+          kind: "block",
+          type: "doRun",
+          inputs: {
+            ACTION: {
+              shadow: {
+                type: "reifyScript",
+              },
+            },
+          },
         },
       ],
     },
     {
-      kind: 'category',
-      name: 'Lists',
-      categorystyle: 'lists_category',
+      kind: "category",
+      name: "Operators",
+      categorystyle: "math_category",
       contents: [
         {
-          kind: 'block',
-          type: 'reportNewList',
-          extraState: {
-            itemCount_: "1"
-          }
+          kind: "block",
+          type: "reifyScript",
         },
         {
-          kind: 'block',
-          type: 'reportNumbers',
+          kind: "block",
+          type: "constantBoolean",
+        },
+        {
+          kind: "block",
+          type: "constantNum",
+        },
+        {
+          kind: "block",
+          type: "constantString",
+        },
+        {
+          kind: "block",
+          type: "reportDifference",
+        },
+        {
+          kind: "block",
+          type: "reportJoinWords",
+          extraState: {
+            itemCount_: "2",
+          },
+        },
+      ],
+    },
+    {
+      kind: "category",
+      name: "Variables",
+      categorystyle: "variables_category",
+      custom: "VARIABLE",
+    },
+    {
+      kind: "category",
+      name: "Lists",
+      categorystyle: "lists_category",
+      contents: [
+        {
+          kind: "block",
+          type: "reportNewList",
+          extraState: {
+            itemCount_: "1",
+          },
+        },
+        {
+          kind: "block",
+          type: "reportNumbers",
           inputs: {
             START: {
               shadow: {
                 type: "constantNum",
                 fields: {
-                  NUM: "1"
-                }
-              }
+                  NUM: "1",
+                },
+              },
             },
             END: {
               shadow: {
                 type: "constantNum",
                 fields: {
-                  NUM: "10"
-                }
-              }
-            }
-          }
+                  NUM: "10",
+                },
+              },
+            },
+          },
         },
         {
-          kind: 'block',
-          type: 'reportCONS',
+          kind: "block",
+          type: "reportCONS",
           inputs: {
             CAR: {
               shadow: {
                 type: "constantString",
                 fields: {
                   STRING: "",
-                }
-              }
+                },
+              },
             },
-          }
+          },
         },
         {
-          kind: 'block',
-          type: 'reportCDR',
-        }
+          kind: "block",
+          type: "reportCDR",
+        },
       ],
     },
   ],

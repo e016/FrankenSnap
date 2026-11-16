@@ -117,6 +117,26 @@ blocks = [...blocks, ...[
     tooltip: '',
     helpUrl: '',
   },
+  {
+    type: 'yPosition',
+    message0: 'y position',
+    args0: [
+    ],
+    output: "Number",
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'direction',
+    message0: 'direction',
+    args0: [
+    ],
+    output: "Number",
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
 ]];
 
 

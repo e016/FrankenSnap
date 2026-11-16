@@ -130,6 +130,10 @@ BlockMorph.prototype.init = function (block) {
       });
   }
 };
+BlockMorph.prototype.allEmptySlots = function () {
+  //!TEMPORARY KLUDGE
+  return [];
+}
 BlockMorph.prototype.inputs = function () {
   return this.cachedInputs;
 };

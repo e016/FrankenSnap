@@ -6,34 +6,54 @@ blocks = [
   ...blocks,
   ...[
     {
-      type: 'constantString',
-      message0: '%1',
+      type: "reifyScript",
+      tooltip: "",
+      helpUrl: "",
+      message0: "reify %1 %2",
       args0: [
         {
-          type: 'field_input',
-          name: 'STRING',
-          text: '',
+          type: "input_dummy",
+          name: "DUMMY",
+        },
+        {
+          type: "input_statement",
+          name: "SCRIPT",
+        },
+      ],
+      output: "Context",
+      style: "other_blocks",
+      inputsInline: true,
+      multiArg: "lists_mutator",
+    },
+    {
+      type: "constantString",
+      message0: "%1",
+      args0: [
+        {
+          type: "field_input",
+          name: "STRING",
+          text: "",
           spellcheck: false,
         },
       ],
       output: "String",
       style: "math_blocks",
-      tooltip: '',
-      helpUrl: '',
+      tooltip: "",
+      helpUrl: "",
     },
     {
-      type: 'constantNum',
-      message0: '%1',
+      type: "constantNum",
+      message0: "%1",
       args0: [
         {
-          type: 'field_number',
-          name: 'NUM',
+          type: "field_number",
+          name: "NUM",
         },
       ],
       output: "Number",
       style: "math_blocks",
-      tooltip: '',
-      helpUrl: '',
+      tooltip: "",
+      helpUrl: "",
     },
     {
       type: "constantBoolean",
@@ -65,14 +85,14 @@ blocks = [
       message0: "%1 - %2",
       args0: [
         {
-          type: 'input_value',
-          name: 'A',
-          check: 'Number',
+          type: "input_value",
+          name: "A",
+          check: "Number",
         },
         {
-          type: 'input_value',
-          name: 'B',
-          check: 'Number',
+          type: "input_value",
+          name: "B",
+          check: "Number",
         },
       ],
       output: "Number",
@@ -84,8 +104,7 @@ blocks = [
       tooltip: "",
       helpUrl: "",
       message0: "join",
-      args0: [
-      ],
+      args0: [],
       output: "String",
       style: "math_blocks",
       inputsInline: true,

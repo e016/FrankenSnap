@@ -79,6 +79,23 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'doRun',
+    message0: 'run %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'ACTION',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+    multiArg: 'list_mutator',
+  },
+  {
     type: 'frankenSnapLogo1',
     message0: 'Franken %1',
     args0: [
