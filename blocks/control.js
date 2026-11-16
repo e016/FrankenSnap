@@ -79,6 +79,20 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'doReport',
+    message0: 'report %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'VALUE',
+      },
+    ],
+    previousStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'doRun',
     message0: 'run %1',
     args0: [
@@ -89,6 +103,22 @@ blocks = [...blocks, ...[
     ],
     previousStatement: null,
     nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+    multiArg: 'list_mutator',
+  },
+  {
+    type: 'doCall',
+    message0: 'call %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'ACTION',
+      },
+    ],
+    output: null,
     style: "control_blocks",
     tooltip: '',
     helpUrl: '',

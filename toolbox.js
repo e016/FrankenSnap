@@ -218,7 +218,22 @@ var toolbox = {
         },
         {
           kind: "block",
+          type: "doReport",
+        },
+        {
+          kind: "block",
           type: "doRun",
+          inputs: {
+            ACTION: {
+              shadow: {
+                type: "reifyScript",
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "doCall",
           inputs: {
             ACTION: {
               shadow: {

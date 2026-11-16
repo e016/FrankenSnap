@@ -130,6 +130,9 @@ BlockMorph.prototype.init = function (block) {
       });
   }
 };
+BlockMorph.prototype.fullImage = function () {
+  return new Morph().fullImage();
+}
 BlockMorph.prototype.allEmptySlots = function () {
   //!TEMPORARY KLUDGE
   return [];
