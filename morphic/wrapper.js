@@ -100,9 +100,9 @@ BlockMorph.prototype.init = function (block) {
           return;
         }
         if (currentMultiArgId != lastMultiArgId) {
-          lastMultiArgId = currentMultiArgId;
+          lastMultiArgId = currentMultiArgId
               .filter((k) => k.startsWith("%m"))
-              .map((k) => this.getBlockKey(this.myInputs[k])));
+              .map((k) => this.getBlockKey(this.myInputs[k]));
           this.myInputs[key] = new MultiArgMorph(
             Object.keys(this.myInputs)
               .filter((k) => k.startsWith("%m"))
