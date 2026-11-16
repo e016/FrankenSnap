@@ -990,14 +990,12 @@ Process.prototype.evaluateContext = function () {
     if (exp instanceof Array) {
         return this.evaluateSequence(exp);
     }
-    // TODO: DO THIS
     if (exp instanceof MultiArgMorph) {
         return this.evaluateMultiSlot(exp, exp.inputs().length);
     }
-    /*
     if (exp instanceof ArgLabelMorph) {
         return this.evaluateArgLabel(exp);
-    }*/
+    }
     // console.log(exp);
     if ((exp.type && exp.type.includes("constant")) || (exp && exp.bindingID)) {
         return this.evaluateInput(exp);
@@ -1300,7 +1298,7 @@ Process.prototype.evaluateArgLabel = function (argLabel) {
 
 Process.prototype.evaluateBlocklyInput = function (input) {
     // private
-    // use this instead of input.evaluate()
+    // use this instead of input.evaluate();
     var ans = Object.values(input.fields)[0];
     if (input.type === "constantColour") {
         ans = Color.hexToColor(ans);
@@ -1465,7 +1463,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                 break;
             }
         } else {
-            if (exp instanceof MultiArgMorph || /*exp instanceof ArgLabelMorph ||*/
+            if (exp instanceof MultiArgMorph || exp instanceof ArgLabelMorph ||
                     exp instanceof BlockMorph) {
                  this.pushContext(exp, outer);
                  break;

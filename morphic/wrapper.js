@@ -66,6 +66,10 @@ CSlotMorph.prototype.parentThatIsA = function () {
 function BlockMorph(block) {
   this.init(block);
 }
+BlockMorph.prototype.getBlockKey = function (value) {
+  let key = value.block ? "block" : "shadow";
+  return value[key];
+}
 BlockMorph.prototype.init = function (block) {
   if (!(typeof block === "string" || isNil(block))) {
     this.selector = block.type || "";
@@ -74,6 +78,9 @@ BlockMorph.prototype.init = function (block) {
     this.y = block.y;
     this.id = block.id;
     this.data = block.data || null;
+    if (this.data === "REPORTER") {
+      this.setIsUnevaluated();
+    }
     this.extraState = block.extraState || {};
     this.next = null;
     if (block.next) {
@@ -94,11 +101,14 @@ BlockMorph.prototype.init = function (block) {
         }
         if (currentMultiArgId != lastMultiArgId) {
           lastMultiArgId = currentMultiArgId;
+              .filter((k) => k.startsWith("%m"))
+              .map((k) => this.getBlockKey(this.myInputs[k])));
           this.myInputs[key] = new MultiArgMorph(
             Object.keys(this.myInputs)
               .filter((k) => k.startsWith("%m"))
-              .map((k) => this.myInputs[k]),
+              .map((k) => new BlockMorph(this.getBlockKey(this.myInputs[k])))
           );
+          this.myInputs[key].parent = this;
           return;
         }
       }
@@ -166,6 +176,18 @@ BlockMorph.prototype.show = function () {
   // nothing
 };
 
+BlockMorph.prototype.setIsUnevaluated = function () {
+    this.isUnevaluated = () => {
+    // answer whether my parent block's slot is designated to be of an
+    // 'unevaluated' kind, denoting a spedial form
+    var spec = "";//this.getSlotSpec();
+    return spec === '%anyUE' ||
+        spec === '%boolUE' ||
+        spec === '%nUE' ||
+        spec === '%f';
+    }
+};
+
 // MultiArgMorph
 
 function MultiArgMorph(inputs) {
@@ -176,14 +198,20 @@ function MultiArgMorph(inputs) {
       if (this.myInputs[key] instanceof MultiArgMorph) {
         return this.myInputs[key];
       }
-      let blockKey = this.myInputs[key].block ? "block" : "shadow";
-      return this.myInputs[key][blockKey];
+      this.myInputs[key].parent = this;
+      return this.myInputs[key];
     });
 }
 
 MultiArgMorph.prototype.inputs = function () {
   return this.cachedInputs;
 };
+
+// ArgLabelMorph
+
+function ArgLabelMorph(block) {
+  this.block = block;
+}
 
 // RingMorph
 
