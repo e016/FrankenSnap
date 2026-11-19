@@ -110,7 +110,24 @@ blocks = [...blocks, ...[
     multiArg: 'list_mutator',
   },
   {
-    type: 'doCall',
+    type: 'fork',
+    message0: 'launch %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'ACTION',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+    multiArg: 'list_mutator',
+  },
+  {
+    type: 'evaluate',
     message0: 'call %1',
     args0: [
       {

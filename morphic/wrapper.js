@@ -66,6 +66,27 @@ CSlotMorph.prototype.parentThatIsA = function () {
 function BlockMorph(block) {
   this.init(block);
 }
+BlockMorph.isCommand = function (block) {
+  if (!(block instanceof BlockMorph)) {
+    return false;
+  }
+  let csv = block.data.split(",");
+  return !csv.includes("REPORTER") && !csv.includes("RING");
+}
+BlockMorph.isReporter = function (block) {
+  if (!(block instanceof BlockMorph)) {
+    return false;
+  }
+  let csv = block.data.split(",");
+  return csv.includes("REPORTER");
+}
+BlockMorph.isRing = function (block) {
+  if (!(block instanceof BlockMorph)) {
+    return false;
+  }
+  let csv = block.data.split(",");
+  return csv.includes("RING")
+}
 BlockMorph.prototype.getBlockKey = function (value) {
   let key = value.block ? "block" : "shadow";
   return value[key];
@@ -73,12 +94,12 @@ BlockMorph.prototype.getBlockKey = function (value) {
 BlockMorph.prototype.init = function (block) {
   if (!(typeof block === "string" || isNil(block))) {
     this.selector = block.type || "";
-    this.type = block.type;
-    this.x = block.x;
-    this.y = block.y;
-    this.id = block.id;
-    this.data = block.data || null;
-    if (this.data === "REPORTER") {
+    this.type = this.selector;
+    this.x = block.x || 0;
+    this.y = block.y || 0;
+    this.id = block.id || "";
+    this.data = block.data || "";
+    if (BlockMorph.isReporter(this)) {
       this.setIsUnevaluated();
     }
     this.extraState = block.extraState || {};
@@ -116,7 +137,7 @@ BlockMorph.prototype.init = function (block) {
       let blockKey = value.block ? "block" : "shadow";
       let block = new BlockMorph(value[blockKey]);
       value[blockKey] =
-        block.data === "REPORTER" ? block : new CSlotMorph(block);
+        BlockMorph.isReporter(block) ? block : new CSlotMorph(block);
       value[blockKey].parent = this;
     });
     this.cachedInputs = Object.keys(this.myInputs)
@@ -131,7 +152,9 @@ BlockMorph.prototype.init = function (block) {
   }
 };
 BlockMorph.prototype.fullImage = function () {
-  return new Morph().fullImage();
+  let temp = new Morph();
+  temp.color = new Color(255, 255, 0);
+  return temp.fullImage();
 }
 BlockMorph.prototype.allEmptySlots = function () {
   //!TEMPORARY KLUDGE

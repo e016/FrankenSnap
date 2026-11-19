@@ -34,6 +34,21 @@ blocks = [...blocks, ...[
     tooltip: '',
     helpUrl: '',
   },
+  {
+    type: 'log',
+    message0: 'log %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'MESSAGE',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "looks_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
 ]];
 
 

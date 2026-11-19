@@ -32,8 +32,12 @@ function main() {
     let hasMutator = blocks.find((e) => e.type === type)?.multiArg;
     Blockly.Blocks[type].init = function (...args) {
       let returnVal = originalBlockFun.call(this, ...args);
-      if (blocks.find((e) => e.type === this.type)?.output) {
-        this.data = "REPORTER"
+      let blockDefinition = blocks.find((e) => e.type === this.type) || {};
+      if (blockDefinition.output !== undefined) {
+        this.data = "REPORTER";
+        if (blockDefinition?.IS_RING !== undefined) {
+          this.data = "REPORTER,RING";
+        }
       };
       if (hasMutator) {
         this.setMutator(
@@ -43,7 +47,6 @@ function main() {
       return returnVal;
     };
     if (hasMutator) {
-      console.log(blocks.find((e) => e.type === type));
       Object.keys(MULTI_ARG_MUTATOR).forEach((key) => {
         Blockly.Blocks[type][key] = MULTI_ARG_MUTATOR[key]
       });
@@ -64,7 +67,7 @@ function main() {
     disable: false,
   
     grid: {
-      spacing: 28,
+      spacing: 26,
       length: 5,
       colour: "#ccc",
       snap: true,
@@ -118,7 +121,6 @@ function main() {
               }
           }
       };*/
-    console.warn(space);
     stage.threads.toggleProcess(new BlockMorph(space.blocks.blocks[0]), sprite);
   };
   

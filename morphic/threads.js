@@ -1056,6 +1056,7 @@ Process.prototype.evaluateBlock = function (block, argCount) {
                 );
                 this.popContext();
             } catch (error) {
+                console.error(rcvr, selector);
                 this.handleError(error, block);
             }
         } else {
@@ -1693,7 +1694,7 @@ Process.prototype.evaluate = function (
         return this.evaluate(
             context.fullCopy().reify(),
             new List(),
-            (context instanceof BlockMorph && context.type !== "REPORTER") //context instanceof CommandBlockMorph
+            BlockMorph.isCommand(context) //context instanceof CommandBlockMorph
         );
     }
     if (!(context instanceof Context)) {
@@ -1729,7 +1730,7 @@ Process.prototype.evaluate = function (
     runnable.isCustomCommand = isCommand; // for short-circuiting HTTP requests
     this.context.parentContext = runnable;
 
-    if (context.expression.data === "REPORTER") {
+    if (BlockMorph.isReporter(context.expression.data)) {
         // auto-"warp" nested reporters
         this.readyToYield = (this.currentTime - this.lastYield > this.timeout);
     }
@@ -1790,7 +1791,7 @@ Process.prototype.evaluate = function (
         }
     }
 
-    if ((runnable.expression instanceof BlockMorph && runnable.expression.type !== "REPORTER") ) { //runnable.expression instanceof CommandBlockMorph) {
+    if (BlockMorph.isCommand(runnable.expression) ) { //runnable.expression instanceof CommandBlockMorph) {
         runnable.expression = runnable.expression.blockSequence();
         if (!isCommand) {
             if (caller) {
@@ -1831,7 +1832,7 @@ Process.prototype.hyperEval = function (context, args) {
     this.pushContext();
 };
 
-Process.prototype.fork = function (context, args) {
+Process.prototype.fork = function (context, args = new List()) {
     if (this.readyToTerminate) {return; }
     var proc = new Process(),
         stage = this.homeContext.receiver.parentThatIsA(StageMorph);
@@ -1908,7 +1909,7 @@ Process.prototype.initializeFor = function (context, args) {
         }
     }
 
-    if (runnable.expression instanceof CommandBlockMorph) {
+    if (BlockMorph.isCommand(runnable.expression)) {
         runnable.expression = runnable.expression.blockSequence();
     }
 
@@ -6394,7 +6395,7 @@ Process.prototype.log = function (data) {
     if (this.homeContext.receiver) {
         world = this.homeContext.receiver.world();
         if (world.isDevMode) {
-            console.log('Snap! ' + data.itemsArray());
+            console.log(data);
         }
     }
 };

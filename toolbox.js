@@ -131,6 +131,20 @@ var toolbox = {
             },
           },
         },
+        {
+          kind: "block",
+          type: "log",
+          inputs: {
+            MESSAGE: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "Snap!",
+                },
+              },
+            },
+          },
+        },
       ],
     },
     {
@@ -233,7 +247,18 @@ var toolbox = {
         },
         {
           kind: "block",
-          type: "doCall",
+          type: "fork",
+          inputs: {
+            ACTION: {
+              shadow: {
+                type: "reifyScript",
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "evaluate",
           inputs: {
             ACTION: {
               shadow: {

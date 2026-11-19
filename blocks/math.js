@@ -24,6 +24,7 @@ blocks = [
       style: "other_blocks",
       inputsInline: true,
       multiArg: "lists_mutator",
+      IS_RING: true,
     },
     {
       type: "constantString",
