@@ -38,7 +38,7 @@ blocks = [
         },
       ],
       output: "String",
-      style: "math_blocks",
+      style: "constant_blocks",
       tooltip: "",
       helpUrl: "",
     },
@@ -52,7 +52,7 @@ blocks = [
         },
       ],
       output: "Number",
-      style: "math_blocks",
+      style: "constant_blocks",
       tooltip: "",
       helpUrl: "",
     },
@@ -76,8 +76,22 @@ blocks = [
         },
       ],
       output: "Boolean",
+      style: "constant_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportSum",
+      tooltip: "",
+      helpUrl: "",
+      message0: "sum of",
+      args0: [],
+      output: "Number",
       style: "math_blocks",
       inputsInline: true,
+      multiArg: "lists_mutator",
+      multiArgData: {
+        separator: "+"
+      }
     },
     {
       type: "reportDifference",

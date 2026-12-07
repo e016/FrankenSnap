@@ -271,6 +271,17 @@ var toolbox = {
     },
     {
       kind: "category",
+      name: "Sensing",
+      categorystyle: "sensing_category",
+      contents: [
+        {
+          kind: "block",
+          type: "reportMouseDown",
+        }
+      ]
+    },
+    {
+      kind: "category",
       name: "Operators",
       categorystyle: "math_category",
       contents: [
