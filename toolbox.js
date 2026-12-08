@@ -440,7 +440,161 @@ var toolbox = {
         },
         {
           kind: "block",
+          type: "reportVariadicSum",
+          inputs: {
+            SUM: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "2",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
           type: "reportDifference",
+          inputs: {
+            A: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            B: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportVariadicProduct",
+          inputs: {
+            PRODUCT: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "2",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportQuotient",
+          inputs: {
+            A: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            B: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportPower",
+          inputs: {
+            A: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            B: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportModulus",
+          inputs: {
+            A: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            B: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportVariadicMin",
+          inputs: {
+            NUMBERS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "2",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportVariadicMax",
+          inputs: {
+            NUMBERS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "2",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportRound",
+          inputs: {
+            NUMBER: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",

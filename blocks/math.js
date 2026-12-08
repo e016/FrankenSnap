@@ -123,18 +123,20 @@ blocks = [
       mutator: "dropdown_mutator"
     },
     {
-      type: "reportSum",
+      type: "reportVariadicSum",
       tooltip: "",
       helpUrl: "",
-      message0: "sum of",
-      args0: [],
-      output: "Number",
+      message0: "sum of %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "SUM",
+          check: ["List", "None"],
+        },
+      ],
+      output: ["List", "Number"],
       style: "math_blocks",
       inputsInline: true,
-      multiArg: "lists_mutator",
-      multiArgData: {
-        separator: "+"
-      }
     },
     {
       type: "reportDifference",
@@ -145,17 +147,143 @@ blocks = [
         {
           type: "input_value",
           name: "A",
-          check: "Number",
+          check: ["List", "Number"],
         },
         {
           type: "input_value",
           name: "B",
-          check: "Number",
+          check: ["List", "Number"],
         },
       ],
-      output: "Number",
+      output: ["List", "Number"],
       style: "math_blocks",
       inputsInline: true,
+    },
+    {
+      type: "reportVariadicProduct",
+      tooltip: "",
+      helpUrl: "",
+      message0: "product of %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "PRODUCT",
+          check: ["List", "None"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportQuotient",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1 / %2",
+      args0: [
+        {
+          type: "input_value",
+          name: "A",
+          check: ["List", "Number"],
+        },
+        {
+          type: "input_value",
+          name: "B",
+          check: ["List", "Number"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportPower",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1 ^ %2",
+      args0: [
+        {
+          type: "input_value",
+          name: "A",
+          check: ["List", "Number"],
+        },
+        {
+          type: "input_value",
+          name: "B",
+          check: ["List", "Number"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportModulus",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1 mod %2",
+      args0: [
+        {
+          type: "input_value",
+          name: "A",
+          check: ["List", "Number"],
+        },
+        {
+          type: "input_value",
+          name: "B",
+          check: ["List", "Number"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportVariadicMin",
+      tooltip: "",
+      helpUrl: "",
+      message0: "min of %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "NUMBERS",
+          check: ["List", "None"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportVariadicMax",
+      tooltip: "",
+      helpUrl: "",
+      message0: "max of %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "NUMBERS",
+          check: ["List", "None"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
+      inputsInline: true,
+    },
+    {
+      type: "reportRound",
+      tooltip: "",
+      helpUrl: "",
+      message0: "round %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "NUMBER",
+          check: ["List", "Number"],
+        },
+      ],
+      output: ["List", "Number"],
+      style: "math_blocks",
     },
     {
       type: "reportJoinWords",
