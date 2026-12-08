@@ -157,6 +157,26 @@ blocks = [...blocks, ...[
     inputsInline: true,
     multiArg: 'list_mutator',
   },
+  {
+    type: 'reportPipe',
+    message0: 'pipe %1 → %2',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'VALUE',
+      },
+      {
+        type: 'input_value',
+        name: 'FUNCTIONS',
+        check: ["List", "None"]
+      },
+    ],
+    output: null,
+    style: "control_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
 ]];
 
 

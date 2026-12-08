@@ -175,6 +175,20 @@ var toolbox = {
             },
           },
         },
+        {
+          kind: "block",
+          type: "warn",
+          inputs: {
+            MESSAGE: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "WARNING",
+                },
+              },
+            },
+          },
+        },
       ],
     },
     {
@@ -316,6 +330,28 @@ var toolbox = {
                 type: "constantMultiArg",
                 extraState: {
                   itemCount_: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportPipe",
+          inputs: {
+            VALUE: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: ""
+                }
+              },
+            },
+            FUNCTIONS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "1",
                 },
               },
             },

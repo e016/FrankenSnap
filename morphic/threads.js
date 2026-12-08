@@ -1051,6 +1051,7 @@ Process.prototype.evaluateBlock = function (block, argCount) {
         }
         if (this.isCatchingErrors) {
             try {
+                console.log(rcvr, selector, inputs)
                 this.returnValueToParentContext(
                     rcvr[selector].apply(rcvr, inputs)
                 );
@@ -1304,7 +1305,6 @@ Process.prototype.evaluateBlocklyInput = function (input) {
     if (input.type === "constantDropdown" && ans.startsWith("$_")) {
         ans = [ans.split("$_")[1]];
     }
-    console.log(ans);
     if (input.type === "constantColour") {
         ans = Color.hexToColor(ans);
     }
@@ -1625,6 +1625,10 @@ Process.prototype.reify = function (topBlock, parameterNames = new List([]), isC
                 }
             });
             // and remember the number of detected empty slots
+            console.log(
+                `empty slots: %c${i}`,
+                "color: #ff00ea;"
+            );
             context.emptySlots = i;
         }
     } else {
@@ -1676,6 +1680,7 @@ Process.prototype.evaluate = function (
     args = new List(),
     isCommand = false
 ) {
+    console.log(context, args);
     if (!context) {
         return this.returnValueToParentContext(null);
     }
@@ -3273,7 +3278,6 @@ Process.prototype.doIfElse = function () {
     var args = this.context.inputs,
         outer = this.context.outerContext, // for tail call elimination
         isCustomBlock = this.context.isCustomBlock;
-    console.warn(args);
     this.popContext();
     if (args[0]) {
         if (args[1]) {
@@ -5180,7 +5184,7 @@ Process.prototype.reportTypeOf = function (thing) {
         if (thing.expression instanceof RingMorph) {
             return thing.expression.dataType();
         }
-        if (thing.expression instanceof ReporterBlockMorph) {
+        if (BlockMorph.isReporter(thing.expression)) {
             if (thing.expression.isPredicate) {
                 return 'predicate';
             }
@@ -5195,7 +5199,7 @@ Process.prototype.reportTypeOf = function (thing) {
             if (exp instanceof RingMorph) {
                 return exp.dataType();
             }
-            if (exp instanceof ReporterBlockMorph) {
+            if (BlockMorph.isReporter(exp)) {
                 return 'reporter';
             }
             if (exp instanceof HatBlockMorph) {
@@ -6400,6 +6404,17 @@ Process.prototype.log = function (data) {
         world = this.homeContext.receiver.world();
         if (world.isDevMode) {
             console.log(data);
+        }
+    }
+};
+
+Process.prototype.warn = function (data) {
+    // debugging primitives only work in dev mode, otherwise they're nop
+    var world;
+    if (this.homeContext.receiver) {
+        world = this.homeContext.receiver.world();
+        if (world.isDevMode) {
+            console.warn(data);
         }
     }
 };
@@ -8649,7 +8664,7 @@ Process.prototype.returnValueToParentContext = function (value) {
         // speech balloon. Thanks, Vic!
         if (this.enableSingleStepping &&
             this.isClicked &&
-            this.context.expression instanceof ReporterBlockMorph
+            BlockMorph.isReporter(this.context.expression)
         ) {
             let anchor = this.context.expression;
             if (!anchor.world()) {
@@ -8875,7 +8890,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             this.reportTypeOf(block)
         ) + 1;
     case 'answer':
-        if (expr instanceof ReporterBlockMorph) {
+        if (BlockMorph.isReporter(expr)) {
             if (expr.isCustomBlock) {
                 return (expr.isGlobal ? expr.definition
                     : this.blockReceiver().getMethod(expr.semanticSpec)
@@ -8901,7 +8916,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
         }
         return new List(
             expr.inputs().map(each =>
-                each instanceof ReporterBlockMorph ?
+                BlockMorph.isReporter(each) ?
                     each.getSlotSpec()
                     : (BlockMorph.isMultiArg(each) &&
                             each.slotSpec instanceof Array ?
@@ -8975,7 +8990,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             });
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -8999,7 +9014,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(!value[3]));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9037,7 +9052,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(value[5] || ''));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9057,7 +9072,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(value[6] || ''));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9082,7 +9097,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             });
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9108,7 +9123,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(+value[8] || 0));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9128,7 +9143,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(+value[9] || 0));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9148,7 +9163,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             def.declarations.forEach(value => slots.add(+value[10] || 0));
         } else {
             expr.inputs().forEach(slot => {
-                if (slot instanceof ReporterBlockMorph) {
+                if (BlockMorph.isReporter(slot)) {
                     slot = SyntaxElementMorph.prototype.labelPart(
                         slot.getSlotSpec()
                     );
@@ -9644,7 +9659,7 @@ Process.prototype.doSetBlockAttribute = function (attribute, block, val) {
             if (options !== '') {
                 if (options instanceof Context) {
                     expr = options.expression;
-                    if (expr instanceof ReporterBlockMorph) {
+                    if (BlockMorph.isReporter(expr)) {
                         block = SpriteMorph.prototype.blockForSelector(
                             'doReport'
                         );
@@ -9926,7 +9941,7 @@ Process.prototype.compileBlockReferences = function (context, varName) {
     if (context.expression.allChildren().some(any =>
         any.selector === 'reportGetVar' && any.parentThatIsA(RingMorph)
     )) {
-        if (context.expression instanceof ReporterBlockMorph) {
+        if (BlockMorph.isReporter(context.expression)) {
             // turn into a REPORT script
             report = block('doReport');
             report.replaceInput(
