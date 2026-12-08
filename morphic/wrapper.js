@@ -87,6 +87,12 @@ BlockMorph.isRing = function (block) {
   let csv = block.data.split(",");
   return csv.includes("RING")
 }
+BlockMorph.isMultiArg = function (block) {
+  if (!(block instanceof BlockMorph)) {
+    return false;
+  }
+  return block.type === "constantMultiArg";
+};
 BlockMorph.prototype.getBlockKey = function (value) {
   let key = value.block ? "block" : "shadow";
   return value[key];
@@ -110,29 +116,7 @@ BlockMorph.prototype.init = function (block) {
     }
     this.myInputs = block.inputs || {};
     this.fields = block.fields || {};
-    let lastMultiArgId = -1;
     Object.keys(this.myInputs).forEach((key) => {
-      let isMultiArg = key.startsWith("%m");
-      let currentMultiArgId = key.split("_")[0].split("m")[1];
-      let currentMultiArgInput = +key.split("_")[1];
-      if (isMultiArg) {
-        if (+currentMultiArgInput > 0) {
-          this.myInputs[key] = null;
-          return;
-        }
-        if (currentMultiArgId != lastMultiArgId) {
-          lastMultiArgId = Object.keys(this.myInputs)
-              .filter((k) => k.startsWith("%m"))
-              .map((k) => this.getBlockKey(this.myInputs[k]));
-          this.myInputs[key] = new MultiArgMorph(
-            Object.keys(this.myInputs)
-              .filter((k) => k.startsWith("%m"))
-              .map((k) => new BlockMorph(this.getBlockKey(this.myInputs[k])))
-          );
-          this.myInputs[key].parent = this;
-          return;
-        }
-      }
       let value = this.myInputs[key];
       let blockKey = value.block ? "block" : "shadow";
       let block = new BlockMorph(value[blockKey]);
@@ -143,11 +127,9 @@ BlockMorph.prototype.init = function (block) {
     this.cachedInputs = Object.keys(this.myInputs)
       .filter((key) => this.myInputs[key])
       .map((key) => {
-        if (this.myInputs[key] instanceof MultiArgMorph) {
-          return this.myInputs[key];
-        }
         let blockKey = this.myInputs[key].block ? "block" : "shadow";
-        return this.myInputs[key][blockKey];
+        let block = this.myInputs[key][blockKey];
+        return block;
       });
   }
 };
@@ -225,11 +207,12 @@ function MultiArgMorph(inputs) {
   this.cachedInputs = Object.keys(this.myInputs)
     .filter((key) => this.myInputs[key])
     .map((key) => {
-      if (this.myInputs[key] instanceof MultiArgMorph) {
-        return this.myInputs[key];
+      let blockKey = this.myInputs[key].block ? "block" : "shadow";
+      let block = this.myInputs[key][blockKey];
+      if (block.type === "constantMultiArg") {
+        return new MultiArgMorph(block);
       }
-      this.myInputs[key].parent = this;
-      return this.myInputs[key];
+      return block;
     });
 }
 

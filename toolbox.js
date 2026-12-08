@@ -243,6 +243,14 @@ var toolbox = {
                 type: "reifyScript",
               },
             },
+            INPUTS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "0",
+                },
+              },
+            },
           },
         },
         {
@@ -254,6 +262,14 @@ var toolbox = {
                 type: "reifyScript",
               },
             },
+            INPUTS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "0",
+                },
+              },
+            },
           },
         },
         {
@@ -263,6 +279,14 @@ var toolbox = {
             ACTION: {
               shadow: {
                 type: "reifyScript",
+              },
+            },
+            INPUTS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "0",
+                },
               },
             },
           },
@@ -277,8 +301,8 @@ var toolbox = {
         {
           kind: "block",
           type: "reportMouseDown",
-        }
-      ]
+        },
+      ],
     },
     {
       kind: "category",
@@ -308,8 +332,15 @@ var toolbox = {
         {
           kind: "block",
           type: "reportJoinWords",
-          extraState: {
-            itemCount_: "2",
+          inputs: {
+            WORDS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "2",
+                },
+              },
+            },
           },
         },
       ],
@@ -327,9 +358,23 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "reportNewList",
+          type: "constantMultiArg",
           extraState: {
             itemCount_: "1",
+          },
+        },
+        {
+          kind: "block",
+          type: "reportNewList",
+          inputs: {
+            LIST: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: "1",
+                },
+              },
+            },
           },
         },
         {

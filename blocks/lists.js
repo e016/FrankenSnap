@@ -5,6 +5,17 @@ if (!blocks) {
 
 blocks = [...blocks, ...[
   {
+    type: 'constantMultiArg',
+    message0: 'list',
+    args0: [
+    ],
+    output: ["None", "List"],
+    style: "constant_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
+  {
     type: '_lists_create_with',
     message0: 'new list %1 %2',
     args0: [
@@ -34,15 +45,20 @@ blocks = [...blocks, ...[
   },
   {
     type: 'reportNewList',
-    message0: 'list',
+    message0: 'list %1',
     args0: [
+      {
+        type: "input_value",
+        name: "LIST",
+        check: "None",
+      }
     ],
     output: "List",
     style: "lists_blocks",
     tooltip: '',
     helpUrl: '',
     inputsInline: true,
-    multiArg: 'list_mutator',
+    
   },
   {
     type: 'reportNumbers',

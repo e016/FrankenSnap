@@ -990,7 +990,7 @@ Process.prototype.evaluateContext = function () {
     if (exp instanceof Array) {
         return this.evaluateSequence(exp);
     }
-    if (exp instanceof MultiArgMorph) {
+    if (BlockMorph.isMultiArg(exp)) {
         return this.evaluateMultiSlot(exp, exp.inputs().length);
     }
     if (exp instanceof ArgLabelMorph) {
@@ -1114,7 +1114,7 @@ Process.prototype.reportAssociativeBool = function (block, baseOp, short) {
     // short - value at which to immediately return (short circuit)
     var inputs = this.context.inputs,
         tests = block.inputs()[0],
-        inline = tests instanceof MultiArgMorph,
+        inline = BlockMorph.isMultiArg(tests),
         outer = this.context.outerContext,
         acc = this.context.accumulator,
         check = slot => {
@@ -1464,7 +1464,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                 break;
             }
         } else {
-            if (exp instanceof MultiArgMorph || exp instanceof ArgLabelMorph ||
+            if (BlockMorph.isMultiArg(MultiArgMorph) || exp instanceof ArgLabelMorph ||
                     exp instanceof BlockMorph) {
                  this.pushContext(exp, outer);
                  break;
@@ -1614,7 +1614,7 @@ Process.prototype.reify = function (topBlock, parameterNames = new List([]), isC
             // mark all empty slots with an identifier
             context.expression.allEmptySlots().forEach(slot => {
                 i += 1;
-                if (slot instanceof MultiArgMorph) {
+                if (BlockMorph.isMultiArg(slot)) {
                     slot.bindingID = Symbol.for('arguments');
                 } else {
                     slot.bindingID = i;
@@ -2033,7 +2033,7 @@ Process.prototype.doSetSlot = function(name, value) {
             slot.setContents(value.toString());
         } else if (slot instanceof BooleanSlotMorph) {
             slot.setContents(value);
-        } else if (slot instanceof MultiArgMorph) {
+        } else if (BlockMorph.isMultiArg(slot)) {
             if (!(value instanceof List)) {
                 value = new List([value]);
             }
@@ -6233,7 +6233,7 @@ Process.prototype.variadify = function (list) {
         return list;
     }
     slot = ring.expression.inputs().find(any =>
-        any instanceof MultiArgMorph);
+        BlockMorph.isMultiArg(any));
     if (slot) {
         idx = ring.expression.inputs().indexOf(slot) + 1;
         slot.collapseAll();
@@ -6296,7 +6296,7 @@ Process.prototype.devariadify = function (list) {
         return list;
     }
     slot = ring.expression?.inputs().find(any =>
-        any instanceof MultiArgMorph);
+        BlockMorph.isMultiArg(any));
 
     if (slot) {
         if (!slot.inputs().length) {
@@ -8899,7 +8899,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             expr.inputs().map(each =>
                 each instanceof ReporterBlockMorph ?
                     each.getSlotSpec()
-                    : (each instanceof MultiArgMorph &&
+                    : (BlockMorph.isMultiArg(each) &&
                             each.slotSpec instanceof Array ?
                         each.slotSpec
                         : each.getSpec())
@@ -8938,7 +8938,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
             slots = (info.defaults || []).map(v => this.inputOption(v));
             // adjust structure if the last input is variadic
             // and the default values overshoot the number of input slots
-            if (expr.inputs().slice(-1)[0] instanceof MultiArgMorph &&
+            if (BlockMorph.isMultiArg(expr.inputs().slice(-1)[0]) &&
                 slots.length > expr.inputs().length
             ) {
                 data = slots.slice(expr.inputs().length - 1);
@@ -9038,7 +9038,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                slots.add(slot instanceof MultiArgMorph ?
+                slots.add(BlockMorph.isMultiArg(slot) ?
                     slot.infix : ''
                 );
             });
@@ -9058,7 +9058,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                slots.add(slot instanceof MultiArgMorph ?
+                slots.add(BlockMorph.isMultiArg(slot) ?
                     slot.collapse : ''
                 );
             });
@@ -9083,7 +9083,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                if (slot instanceof MultiArgMorph) {
+                if (BlockMorph.isMultiArg(slot)) {
                     data = slot.labelText instanceof Array ?
                         new List(slot.labelText.map(item =>
                             item.replaceAll('\n', ' ')))
@@ -9109,7 +9109,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                slots.add(slot instanceof MultiArgMorph ?
+                slots.add(BlockMorph.isMultiArg(slot) ?
                     slot.initialSlots : ''
                 );
             });
@@ -9129,7 +9129,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                slots.add(slot instanceof MultiArgMorph ?
+                slots.add(BlockMorph.isMultiArg(slot) ?
                     +slot.minInputs : ''
                 );
             });
@@ -9149,7 +9149,7 @@ Process.prototype.reportBasicBlockAttribute = function (attribute, block) {
                         slot.getSlotSpec()
                     );
                 }
-                slots.add(slot instanceof MultiArgMorph ?
+                slots.add(BlockMorph.isMultiArg(slot) ?
                     +slot.maxInputs || 0 : ''
                 );
             });
@@ -11361,7 +11361,7 @@ JSCompiler.prototype.compileInput = function (inp) {
             'receiver': this.source.receiver
         }, '');
     }
-    if (inp instanceof MultiArgMorph) {
+    if (BlockMorph.isMultiArg(inp)) {
         return 'new List([' + this.compileInputs(inp.inputs()) + '])';
     }
     if (inp instanceof ArgLabelMorph) {

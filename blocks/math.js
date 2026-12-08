@@ -80,6 +80,18 @@ blocks = [
       inputsInline: true,
     },
     {
+      type: "constantDropdown",
+      tooltip: "",
+      helpUrl: "",
+      message0: "",
+      args0: [
+      ],
+      output: "Boolean",
+      style: "constant_blocks",
+      inputsInline: true,
+      mutator: "dropdown_mutator"
+    },
+    {
       type: "reportSum",
       tooltip: "",
       helpUrl: "",
@@ -118,12 +130,17 @@ blocks = [
       type: "reportJoinWords",
       tooltip: "",
       helpUrl: "",
-      message0: "join",
-      args0: [],
+      message0: "join %1",
+      args0: [
+        {
+          type: "input_value",
+          name: "WORDS",
+          check: "List"
+        }
+      ],
       output: "String",
       style: "math_blocks",
       inputsInline: true,
-      multiArg: "lists_mutator",
     },
   ],
 ];

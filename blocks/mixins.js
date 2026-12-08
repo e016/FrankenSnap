@@ -42,7 +42,7 @@ var MULTI_ARG_MUTATOR = {
       itemBlock.initSvg();
       connection.connect(itemBlock.previousConnection);
       connection = itemBlock.nextConnection;
-    };
+    }
 
     // And finally we have to return the top-block.
     return topBlock;
@@ -84,9 +84,9 @@ var MULTI_ARG_MUTATOR = {
       }
     }
   },
-  saveConnections: function(topBlock) {
+  saveConnections: function (topBlock) {
     // First we get the first sub-block (which represents an input on our main block).
-    var itemBlock = topBlock.getInputTargetBlock('STACK');
+    var itemBlock = topBlock.getInputTargetBlock("STACK");
 
     // Then we go through and assign references to connections on our main block
     // (input.connection.targetConnection) to properties on our sub blocks
@@ -94,12 +94,23 @@ var MULTI_ARG_MUTATOR = {
     var i = 0;
     while (itemBlock) {
       // `this` refers to the main block (which is being "mutated").
-      var input = this.getInput('%m1_' + i);
+      var input = this.getInput("%m1_" + i);
       // This is the important line of this function!
       itemBlock.valueConnection_ = input && input.connection.targetConnection;
       i++;
-      itemBlock = itemBlock.nextConnection &&
-          itemBlock.nextConnection.targetBlock();
+      itemBlock =
+        itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
     }
+  },
+};
+
+var DROPDOWN_MIXIN = {
+  saveExtraState: function () {
+    return {
+      dropdownState: Object.assign({}, this.dropdownState || {}),
+    };
+  },
+  loadExtraState: function (state) {
+    this.dropdownState = Object.assign({}, state.dropdownState);
   },
 };

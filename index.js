@@ -29,7 +29,7 @@ function main() {
 
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
-    let hasMutator = blocks.find((e) => e.type === type)?.multiArg;
+    let hasMutator = type === "constantMultiArg";
     Blockly.Blocks[type].init = function (...args) {
       let returnVal = originalBlockFun.call(this, ...args);
       let blockDefinition = blocks.find((e) => e.type === this.type) || {};

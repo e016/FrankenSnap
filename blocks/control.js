@@ -94,11 +94,15 @@ blocks = [...blocks, ...[
   },
   {
     type: 'doRun',
-    message0: 'run %1',
+    message0: 'run %1 %2',
     args0: [
       {
         type: 'input_value',
         name: 'ACTION',
+      },
+      {
+        type: 'input_value',
+        name: 'INPUTS',
       },
     ],
     previousStatement: null,
@@ -111,11 +115,15 @@ blocks = [...blocks, ...[
   },
   {
     type: 'fork',
-    message0: 'launch %1',
+    message0: 'launch %1 %2',
     args0: [
       {
         type: 'input_value',
         name: 'ACTION',
+      },
+      {
+        type: 'input_value',
+        name: 'INPUTS',
       },
     ],
     previousStatement: null,
@@ -128,11 +136,15 @@ blocks = [...blocks, ...[
   },
   {
     type: 'evaluate',
-    message0: 'call %1',
+    message0: 'call %1 %2',
     args0: [
       {
         type: 'input_value',
         name: 'ACTION',
+      },
+      {
+        type: 'input_value',
+        name: 'INPUTS',
       },
     ],
     output: null,

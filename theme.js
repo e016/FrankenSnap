@@ -35,9 +35,9 @@ Blockly.Theme.defineTheme("SnapTheme", {
   },
   blockStyles: {
     constant_blocks: {
-      colourPrimary: "#fff",
-      colourSecondary: "#eee",
-      colourTertiary: "#eee",
+      colourPrimary: "#eee",
+      colourSecondary: "#ddd",
+      colourTertiary: "#ddd",
     },
     motion_blocks: {
       colourPrimary: "#4a6cd4",
