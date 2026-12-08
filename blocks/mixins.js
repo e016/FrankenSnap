@@ -112,5 +112,11 @@ var DROPDOWN_MIXIN = {
   },
   loadExtraState: function (state) {
     this.dropdownState = Object.assign({}, state.dropdownState);
+    this.updateShape_();
   },
+  updateShape_: function () {
+    this.removeInput("DUMMY", true);
+    this.appendDummyInput('DUMMY')
+      .appendField(new Blockly.FieldDropdown(Object.entries(this.dropdownState)), 'DROPDOWN');
+  }
 };

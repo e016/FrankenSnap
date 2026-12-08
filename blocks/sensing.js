@@ -10,7 +10,7 @@ blocks = [...blocks, ...[
     message0: 'mouse down?',
     args0: [
     ],
-    output: null,
+    output: "Boolean",
     style: "sensing_blocks",
     tooltip: '',
     helpUrl: '',

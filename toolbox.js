@@ -327,6 +327,15 @@ var toolbox = {
         },
         {
           kind: "block",
+          type: "constantDropdown",
+          extraState: {
+            dropdownState: {
+              key: "value"
+            }
+          }
+        },
+        {
+          kind: "block",
           type: "reportDifference",
         },
         {

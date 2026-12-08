@@ -99,6 +99,7 @@ blocks = [...blocks, ...[
       {
         type: 'input_value',
         name: 'ACTION',
+        check: "Context",
       },
       {
         type: 'input_value',
@@ -120,6 +121,7 @@ blocks = [...blocks, ...[
       {
         type: 'input_value',
         name: 'ACTION',
+        check: "Context",
       },
       {
         type: 'input_value',
@@ -141,6 +143,7 @@ blocks = [...blocks, ...[
       {
         type: 'input_value',
         name: 'ACTION',
+        check: "Context",
       },
       {
         type: 'input_value',

@@ -86,7 +86,7 @@ blocks = [
       message0: "",
       args0: [
       ],
-      output: "Boolean",
+      output: "None",
       style: "constant_blocks",
       inputsInline: true,
       mutator: "dropdown_mutator"

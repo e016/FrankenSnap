@@ -21,11 +21,10 @@ function main() {
     Blockly.common.createBlockDefinitionsFromJsonArray(blocks),
   );
 
-  /*Blockly.Extensions.registerMutator(
-    'list_mutator', 
-    MULTI_ARG_MUTATOR, 
-    function() { this.itemCount = 1; }
-  );*/
+  Blockly.Extensions.registerMutator(
+    'dropdown_mutator', 
+    DROPDOWN_MIXIN
+  );
 
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
