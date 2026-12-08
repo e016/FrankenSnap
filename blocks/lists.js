@@ -117,4 +117,25 @@ blocks = [...blocks, ...[
     helpUrl: '',
     inputsInline: true,
   },
+  {
+    type: 'reportListAttribute',
+    message0: '%1 of %2',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'ATTRIBUTE',
+        check: "None",
+      },
+      {
+        type: 'input_value',
+        name: 'LIST',
+        check: "List",
+      },
+    ],
+    output: ["List", "String", "Number"],
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
 ]];

@@ -342,9 +342,9 @@ var toolbox = {
                 fields: {
                   COLOUR: "#911a44",
                 },
-              }
-            }
-          }
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -356,7 +356,7 @@ var toolbox = {
                 fields: {
                   COLOUR: "#911a44",
                 },
-              }
+              },
             },
             ANOTHER: {
               shadow: {
@@ -364,9 +364,9 @@ var toolbox = {
                 fields: {
                   COLOUR: "#ffe600",
                 },
-              }
-            }
-          }
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -380,7 +380,7 @@ var toolbox = {
                 },
               },
             },
-          }
+          },
         },
         {
           kind: "block",
@@ -434,9 +434,9 @@ var toolbox = {
           type: "constantDropdown",
           extraState: {
             dropdownState: {
-              key: "value"
-            }
-          }
+              key: "value",
+            },
+          },
         },
         {
           kind: "block",
@@ -684,7 +684,38 @@ var toolbox = {
           kind: "block",
           type: "reportCDR",
         },
+        {
+          kind: "block",
+          type: "reportListAttribute",
+          inputs: {
+            ATTRIBUTE: {
+              shadow: {
+                type: "constantDropdown",
+                extraState: {
+                  dropdownState: {
+                    length: "$_length",
+                    rank: "$_rank",
+                    dimensions: "$_dimensions",
+                    flatten: "$_flatten",
+                    columns: "$_columns",
+                    uniques: "$_uniques",
+                    distribution: "$_distribution",
+                    sorted: "$_sorted",
+                    shuffled: "$_shuffled",
+                    reverse: "$_reverse",
+                    text: "$_text",
+                    lines: "$_lines",
+                    csv: "$_csv",
+                    json: "$_json",
+                  },
+                },
+              },
+            },
+          },
+        },
       ],
     },
   ],
 };
+
+

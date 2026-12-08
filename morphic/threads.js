@@ -1301,6 +1301,10 @@ Process.prototype.evaluateBlocklyInput = function (input) {
     // private
     // use this instead of input.evaluate();
     var ans = Object.values(input.fields)[0];
+    if (input.type === "constantDropdown" && ans.startsWith("$_")) {
+        ans = [ans.split("$_")[1]];
+    }
+    console.log(ans);
     if (input.type === "constantColour") {
         ans = Color.hexToColor(ans);
     }
