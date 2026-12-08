@@ -138,4 +138,81 @@ blocks = [...blocks, ...[
     helpUrl: '',
     inputsInline: true,
   },
+  {
+    type: 'reportListIndex',
+    message0: 'index of %1 in %2',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'ELEMENT',
+      },
+      {
+        type: 'input_value',
+        name: 'LIST',
+        check: "List",
+      },
+    ],
+    output: null,
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
+  {
+    type: 'reportListContainsItem',
+    message0: '%1 contains %2 ?',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'LIST',
+        check: "List",
+      },
+      {
+        type: 'input_value',
+        name: 'ELEMENT',
+      },
+    ],
+    output: null,
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
+  {
+    type: 'reportListIsEmpty',
+    message0: 'is %1 empty?',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'LIST',
+        check: "List",
+      },
+    ],
+    output: null,
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
+  {
+    type: 'reportMap',
+    message0: 'map %1 over %2',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'RING',
+        check: "Context",
+      },
+      {
+        type: 'input_value',
+        name: 'LIST',
+        check: "List",
+      },
+    ],
+    output: null,
+    style: "lists_blocks",
+    tooltip: '',
+    helpUrl: '',
+    inputsInline: true,
+  },
 ]];

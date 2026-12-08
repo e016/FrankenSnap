@@ -200,6 +200,13 @@ BlockMorph.prototype.setIsUnevaluated = function () {
     }
 };
 
+BlockMorph.prototype.contents = function () {
+  if (!BlockMorph.isRing(this)) {
+    return null;
+  }
+  return this.inputs()[0];
+}
+
 // MultiArgMorph
 
 function MultiArgMorph(inputs) {

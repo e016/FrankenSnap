@@ -9,52 +9,61 @@ blocks = [
       type: "reifyScript",
       tooltip: "",
       helpUrl: "",
-      message0: "%1",
+      message0: "%1 %2",
       args0: [
         {
           type: "input_statement",
           name: "SCRIPT",
         },
+        {
+          type: "input_value",
+          name: "PARAMETERS",
+        },
       ],
       output: "Context",
       style: "other_blocks",
       inputsInline: true,
-      multiArg: "lists_mutator",
       IS_RING: true,
     },
     {
       type: "reifyReporter",
       tooltip: "",
       helpUrl: "",
-      message0: "%1",
+      message0: "%1 %2",
       args0: [
         {
           type: "input_value",
           name: "REPORTER",
         },
+        {
+          type: "input_value",
+          name: "PARAMETERS",
+        },
       ],
       output: "Context",
       style: "other_blocks",
       inputsInline: true,
-      multiArg: "lists_mutator",
       IS_RING: true,
     },
     {
       type: "reifyPredicate",
       tooltip: "",
       helpUrl: "",
-      message0: "%1",
+      message0: "%1 %2",
       args0: [
         {
           type: "input_value",
           name: "PREDICATE",
           check: "Boolean",
         },
+        {
+          type: "input_value",
+          name: "PARAMETERS",
+        },
       ],
       output: "Context",
       style: "other_blocks",
       inputsInline: true,
-      multiArg: "lists_mutator",
       IS_RING: true,
     },
     {

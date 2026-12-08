@@ -412,10 +412,30 @@ var toolbox = {
         {
           kind: "block",
           type: "reifyScript",
+          inputs: {
+            PARAMETERS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: 0,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "reifyReporter",
+          inputs: {
+            PARAMETERS: {
+              shadow: {
+                type: "constantMultiArg",
+                extraState: {
+                  itemCount_: 0,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -713,9 +733,60 @@ var toolbox = {
             },
           },
         },
+        {
+          kind: "block",
+          type: "reportListIndex",
+          inputs: {
+            ELEMENT: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportListContainsItem",
+          inputs: {
+            ELEMENT: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "reportListIsEmpty",
+        },
+        /*{
+          kind: "block",
+          type: "reportMap",
+          inputs: {
+            RING: {
+              shadow: {
+                type: "reifyReporter",
+                inputs: {
+                  PARAMETERS: {
+                    shadow: {
+                      type: "constantMultiArg",
+                      extraState: {
+                        itemCount_: 0,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },*/
       ],
     },
   ],
 };
-
-
