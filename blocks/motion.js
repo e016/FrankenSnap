@@ -70,6 +70,33 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'doGlide',
+    message0: 'glide %1 secs to x: %2 y: %3',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'SPAN',
+        check: 'Number',
+      },
+      {
+        type: 'input_value',
+        name: 'X',
+        check: 'Number',
+      },
+      {
+        type: 'input_value',
+        name: 'Y',
+        check: 'Number',
+      },
+    ],
+    inputsInline: true,
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'gotoXY',
     message0: 'go to x: %1 y: %2',
     args0: [

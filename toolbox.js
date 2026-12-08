@@ -50,6 +50,36 @@ var toolbox = {
         },
         {
           kind: "block",
+          type: "doGlide",
+          inputs: {
+            SPAN: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "1",
+                },
+              },
+            },
+            X: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+            Y: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
           type: "gotoXY",
           inputs: {
             X: {
@@ -300,6 +330,76 @@ var toolbox = {
       contents: [
         {
           kind: "block",
+          type: "reportTouchingObject",
+        },
+        {
+          kind: "block",
+          type: "reportTouchingColor",
+          inputs: {
+            COLOUR: {
+              shadow: {
+                type: "constantColour",
+                fields: {
+                  COLOUR: "#911a44",
+                },
+              }
+            }
+          }
+        },
+        {
+          kind: "block",
+          type: "reportColorIsTouchingColor",
+          inputs: {
+            COLOUR: {
+              shadow: {
+                type: "constantColour",
+                fields: {
+                  COLOUR: "#911a44",
+                },
+              }
+            },
+            ANOTHER: {
+              shadow: {
+                type: "constantColour",
+                fields: {
+                  COLOUR: "#ffe600",
+                },
+              }
+            }
+          }
+        },
+        {
+          kind: "block",
+          type: "doAsk",
+          inputs: {
+            QUESTION: {
+              shadow: {
+                type: "constantString",
+                fields: {
+                  STRING: "What's your name?",
+                },
+              },
+            },
+          }
+        },
+        {
+          kind: "block",
+          type: "getLastAnswer",
+        },
+        {
+          kind: "block",
+          type: "reportMousePosition",
+        },
+        {
+          kind: "block",
+          type: "reportMouseX",
+        },
+        {
+          kind: "block",
+          type: "reportMouseY",
+        },
+        {
+          kind: "block",
           type: "reportMouseDown",
         },
       ],
@@ -312,6 +412,10 @@ var toolbox = {
         {
           kind: "block",
           type: "reifyScript",
+        },
+        {
+          kind: "block",
+          type: "reifyReporter",
         },
         {
           kind: "block",

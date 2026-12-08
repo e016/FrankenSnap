@@ -11,6 +11,7 @@ blocks = [...blocks, ...[
       {
         type: 'field_colour',
         name: 'COLOUR',
+        default: "#911a44"
       },
     ],
     output: "Colour",

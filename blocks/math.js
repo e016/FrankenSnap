@@ -9,15 +9,46 @@ blocks = [
       type: "reifyScript",
       tooltip: "",
       helpUrl: "",
-      message0: "reify %1 %2",
+      message0: "%1",
       args0: [
-        {
-          type: "input_dummy",
-          name: "DUMMY",
-        },
         {
           type: "input_statement",
           name: "SCRIPT",
+        },
+      ],
+      output: "Context",
+      style: "other_blocks",
+      inputsInline: true,
+      multiArg: "lists_mutator",
+      IS_RING: true,
+    },
+    {
+      type: "reifyReporter",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1",
+      args0: [
+        {
+          type: "input_value",
+          name: "REPORTER",
+        },
+      ],
+      output: "Context",
+      style: "other_blocks",
+      inputsInline: true,
+      multiArg: "lists_mutator",
+      IS_RING: true,
+    },
+    {
+      type: "reifyPredicate",
+      tooltip: "",
+      helpUrl: "",
+      message0: "%1",
+      args0: [
+        {
+          type: "input_value",
+          name: "PREDICATE",
+          check: "Boolean",
         },
       ],
       output: "Context",
