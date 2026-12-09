@@ -1468,7 +1468,7 @@ Process.prototype.evaluateNextInputSet = function (element) {
                 break;
             }
         } else {
-            if (BlockMorph.isMultiArg(MultiArgMorph) || exp instanceof ArgLabelMorph ||
+            if (BlockMorph.isMultiArg(exp) || exp instanceof ArgLabelMorph ||
                     exp instanceof BlockMorph) {
                  this.pushContext(exp, outer);
                  break;
