@@ -4256,6 +4256,7 @@ Process.prototype.reportPipe = function (value, reporterList) {
     this.assertType(next, ['command', 'reporter', 'predicate']);
     current = this.context.accumulator.result;
     this.pushContext();
+    console.log(next);
     this.evaluate(next, new List([current]));
 };
 
