@@ -801,7 +801,7 @@ var toolbox = {
           kind: "block",
           type: "reportListIsEmpty",
         },
-        /*{
+        {
           kind: "block",
           type: "reportMap",
           inputs: {
@@ -821,7 +821,7 @@ var toolbox = {
               },
             },
           },
-        },*/
+        },
       ],
     },
   ],

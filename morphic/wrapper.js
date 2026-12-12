@@ -39,6 +39,10 @@ function ReporterSlotMorph() {
   // nothing!
 }
 
+function HatBlockMorph() {
+  // nothing!
+}
+
 function CSlotMorph(nb) {
   this._nb = nb;
   this._nb.parent = this;
@@ -74,11 +78,20 @@ BlockMorph.isCommand = function (block) {
   return !csv.includes("REPORTER") && !csv.includes("RING");
 }
 BlockMorph.isReporter = function (block) {
+  if (BlockMorph.isMultiArg(block)) {
+    return false;
+  }
   if (!(block instanceof BlockMorph)) {
     return false;
   }
   let csv = block.data.split(",");
   return csv.includes("REPORTER");
+}
+BlockMorph.isHat = function (block) {
+  return false; // wait till we add hat blocks
+}
+BlockMorph.isCommand = function (block) {
+  return !BlockMorph.isReporter(block) && !BlockMorph.isHat(block); // wait till we add hat blocks
 }
 BlockMorph.isRing = function (block) {
   if (!(block instanceof BlockMorph)) {
@@ -88,10 +101,7 @@ BlockMorph.isRing = function (block) {
   return csv.includes("RING")
 }
 BlockMorph.isMultiArg = function (block) {
-  if (!(block instanceof BlockMorph)) {
-    return false;
-  }
-  return block.type === "constantMultiArg";
+  return block instanceof BlockMorph && block.selector == "constantMultiArg";
 };
 BlockMorph.prototype.getBlockKey = function (value) {
   let key = value.block ? "block" : "shadow";
@@ -105,7 +115,7 @@ BlockMorph.prototype.init = function (block) {
     this.y = block.y || 0;
     this.id = block.id || "";
     this.data = block.data || "";
-    if (BlockMorph.isReporter(this)) {
+    if (BlockMorph.isReporter(this) && !BlockMorph.isMultiArg(this)) {
       this.setIsUnevaluated();
     }
     this.extraState = block.extraState || {};
@@ -121,7 +131,7 @@ BlockMorph.prototype.init = function (block) {
       let blockKey = value.block ? "block" : "shadow";
       let block = new BlockMorph(value[blockKey]);
       value[blockKey] =
-        BlockMorph.isReporter(block) ? block : new CSlotMorph(block);
+        BlockMorph.isReporter(block) || BlockMorph.isMultiArg(block) ? block : new CSlotMorph(block);
       value[blockKey].parent = this;
     });
     this.cachedInputs = Object.keys(this.myInputs)
@@ -190,6 +200,7 @@ BlockMorph.prototype.show = function () {
 
 BlockMorph.prototype.setIsUnevaluated = function () {
     this.isUnevaluated = () => {
+      return this.parent.selector.startsWith("reify");
     // answer whether my parent block's slot is designated to be of an
     // 'unevaluated' kind, denoting a spedial form
     var spec = "";//this.getSlotSpec();
@@ -209,23 +220,9 @@ BlockMorph.prototype.contents = function () {
 
 // MultiArgMorph
 
-function MultiArgMorph(inputs) {
-  this.myInputs = inputs;
-  this.cachedInputs = Object.keys(this.myInputs)
-    .filter((key) => this.myInputs[key])
-    .map((key) => {
-      let blockKey = this.myInputs[key].block ? "block" : "shadow";
-      let block = this.myInputs[key][blockKey];
-      if (block.type === "constantMultiArg") {
-        return new MultiArgMorph(block);
-      }
-      return block;
-    });
+function MultiArgMorph(block) {
+  BlockMorph.prototype.init.call(this, block);
 }
-
-MultiArgMorph.prototype.inputs = function () {
-  return this.cachedInputs;
-};
 
 // ArgLabelMorph
 

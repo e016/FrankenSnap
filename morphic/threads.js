@@ -1051,13 +1051,12 @@ Process.prototype.evaluateBlock = function (block, argCount) {
         }
         if (this.isCatchingErrors) {
             try {
-                console.log(rcvr, selector, inputs)
                 this.returnValueToParentContext(
                     rcvr[selector].apply(rcvr, inputs)
                 );
                 this.popContext();
             } catch (error) {
-                console.error(rcvr, selector);
+                console.error(rcvr, selector, inputs);
                 this.handleError(error, block);
             }
         } else {
@@ -1248,7 +1247,7 @@ Process.prototype.evaluateMultiSlot = function (multiSlot, argCount) {
             // declare a new script var in the current context for every
             // variable template, excluding formal ring parameters
             if (['%t', '%upvar'].includes(multiSlot.slotSpec) && // var template
-                !(multiSlot.parentThatIsA(BlockMorph) instanceof RingMorph)
+                !(BlockMorph.isRing(multiSlot.parentThatIsA(BlockMorph)))
             ) {
                 inputs.forEach(vname =>
                     this.context.outerContext.variables.addVar(vname)
@@ -1613,7 +1612,6 @@ Process.prototype.reify = function (topBlock, parameterNames = new List([]), isC
             this.enableSingleStepping ?
                 topBlock : topBlock.fullCopy();
         context.expression.show(); // be sure to make visible if in app mode
-
         if (!isCustomBlock && !parameterNames.length()) {
             // mark all empty slots with an identifier
             context.expression.allEmptySlots().forEach(slot => {
@@ -1625,10 +1623,6 @@ Process.prototype.reify = function (topBlock, parameterNames = new List([]), isC
                 }
             });
             // and remember the number of detected empty slots
-            console.log(
-                `empty slots: %c${i}`,
-                "color: #ff00ea;"
-            );
             context.emptySlots = i;
         }
     } else {
@@ -1680,7 +1674,6 @@ Process.prototype.evaluate = function (
     args = new List(),
     isCommand = false
 ) {
-    console.log(context, args);
     if (!context) {
         return this.returnValueToParentContext(null);
     }
@@ -1699,7 +1692,7 @@ Process.prototype.evaluate = function (
         }
         return this.hyperEval(context, args);
     }
-    if (context instanceof BlockMorph) {
+    if (!BlockMorph.isMultiArg(context) && context instanceof BlockMorph)  {
         return this.evaluate(
             context.fullCopy().reify(),
             new List(),
@@ -5197,25 +5190,25 @@ Process.prototype.reportTypeOf = function (thing) {
             if (exp.isPredicate) {
                 return 'predicate';
             }
-            if (exp instanceof RingMorph) {
+            if (BlockMorph.isRing(exp)) {
                 return exp.dataType();
             }
             if (BlockMorph.isReporter(exp)) {
                 return 'reporter';
             }
-            if (exp instanceof HatBlockMorph) {
+            if (BlockMorph.isHat(exp)) {
                 return 'hat';
             }
-            if (exp instanceof CommandBlockMorph) {
+            if (BlockMorph.isCommand(exp)) {
                 return 'command';
             }
             return 'reporter'; // 'ring';
         }
 
-        if (thing.expression instanceof HatBlockMorph) {
+        if (BlockMorph.isHat(thing.expression)) {
             return 'hat';
         }
-        if (thing.expression instanceof CommandBlockMorph) {
+        if (BlockMorph.isCommand(thing.expression)) {
             return 'command';
         }
         return 'reporter'; // 'ring';
@@ -9667,7 +9660,7 @@ Process.prototype.doSetBlockAttribute = function (attribute, block, val) {
                         block.replaceInput(block.inputs()[0], expr.fullCopy());
                         expr = block;
                     }
-                    if (expr instanceof CommandBlockMorph) {
+                    if (BlockMorph.isCommand(expr)) {
                         block = SpriteMorph.prototype.blockForSelector(
                             'receiveSlotEvent'
                         );
@@ -11207,7 +11200,7 @@ JSCompiler.prototype.compileFunctionBody = function (
     }
 
     // compile using gensyms
-    if (block instanceof CommandBlockMorph) {
+    if (BlockMorph.isCommand(block)) {
         code = this.compileSequence(block) + 'return "";\n';
     } else {
         code = 'return ' + this.compileExpression(block) + ';\n';
