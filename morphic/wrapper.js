@@ -26,6 +26,7 @@ function SyntaxElementMorph() {
 }
 
 SyntaxElementMorph.prototype.fontSize = 14;
+SyntaxElementMorph.prototype.scale = 1;
 
 function SpriteIconMorph() {
   // nothing!

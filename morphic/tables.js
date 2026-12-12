@@ -549,7 +549,7 @@ TableCellMorph.prototype.selectContextForEdit = function () {
         this.prepareToBeGrabbed = prepare;
     };
 
-    if (ide.isAppMode) {return; }
+    if (ide?.isAppMode) {return; }
     script.setPosition(this.position());
     return script;
 };
@@ -573,7 +573,7 @@ TableCellMorph.prototype.selectCostumeForEdit = function () {
         this.prepareToBeGrabbed = prepare;
     };
 
-    if (ide.isAppMode) {return; }
+    if (ide?.isAppMode) {return; }
     icon.setCenter(this.center());
     return icon;
 };
@@ -597,7 +597,7 @@ TableCellMorph.prototype.selectSoundForEdit = function () {
         this.prepareToBeGrabbed = prepare;
     };
 
-    if (ide.isAppMode) {return; }
+    if (ide?.isAppMode) {return; }
     icon.setCenter(this.center());
     return icon;
 };
@@ -661,13 +661,13 @@ TableMorph.prototype.init = function (
     this.startRow = startRow || 1;
     this.startCol = startCol || 1;
     this.textHeight = Math.ceil(
-        fontHeight(SyntaxElementMorph.prototype.fontSize) * 1.3
+        fontHeight(SyntaxElementMorph.prototype.fontSize || 14) * 1.3
     );
     this.rowHeight = rowHeight || this.textHeight;
     this.colWidths = colWidths || [];
     this.globalColWidth = globalColWidth || Math.ceil(this.textHeight * 3.5);
     this.colLabelHeight = colLabelHeight || this.textHeight;
-    this.padding = padding || SyntaxElementMorph.prototype.scale; //1;
+    this.padding = padding || SyntaxElementMorph.prototype.scale || 1; //1;
     this.tableVersion = this.table.lastChanged;
 
     // scroll bars:
@@ -789,7 +789,7 @@ TableMorph.prototype.render = function (ctx) {
     ctx.fillStyle = 'rgb(220, 220, 220)';
     BoxMorph.prototype.outlinePath.call(
         this,
-        ctx, SyntaxElementMorph.prototype.corner + 1,
+        ctx, (SyntaxElementMorph.prototype.corner || 4) + 1,
         0
     );
     ctx.fill();
@@ -1162,7 +1162,7 @@ TableMorph.prototype.userMenu = function () {
         ide = detect(world.children, m => m instanceof IDE_Morph),
         raw;
 
-    if (ide.isAppMode) {return; }
+    if (ide?.isAppMode) {return; }
     if (this.parentThatIsA(TableDialogMorph)) {
         if (this.colWidths.length) {
             menu.addItem('reset columns', 'resetColumns');
