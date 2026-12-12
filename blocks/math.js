@@ -87,14 +87,17 @@ blocks = [
       message0: "%1",
       args0: [
         {
-          type: "field_number",
+          type: "field_input",
           name: "NUM",
+          text: "0",
+          spellcheck: false,
         },
       ],
       output: "Number",
       style: "constant_blocks",
       tooltip: "",
       helpUrl: "",
+      extensions: ['number_field_validation'],
     },
     {
       type: "constantBoolean",

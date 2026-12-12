@@ -77,7 +77,7 @@ BlockMorph.isCommand = function (block) {
   }
   let csv = block.data.split(",");
   return !csv.includes("REPORTER") && !csv.includes("RING");
-}
+};
 BlockMorph.isReporter = function (block) {
   if (BlockMorph.isMultiArg(block)) {
     return false;
@@ -87,27 +87,27 @@ BlockMorph.isReporter = function (block) {
   }
   let csv = block.data.split(",");
   return csv.includes("REPORTER");
-}
+};
 BlockMorph.isHat = function (block) {
   return false; // wait till we add hat blocks
-}
+};
 BlockMorph.isCommand = function (block) {
   return !BlockMorph.isReporter(block) && !BlockMorph.isHat(block); // wait till we add hat blocks
-}
+};
 BlockMorph.isRing = function (block) {
   if (!(block instanceof BlockMorph)) {
     return false;
   }
   let csv = block.data.split(",");
-  return csv.includes("RING")
-}
+  return csv.includes("RING");
+};
 BlockMorph.isMultiArg = function (block) {
   return block instanceof BlockMorph && block.selector == "constantMultiArg";
 };
 BlockMorph.prototype.getBlockKey = function (value) {
   let key = value.block ? "block" : "shadow";
   return value[key];
-}
+};
 BlockMorph.prototype.init = function (block) {
   if (!(typeof block === "string" || isNil(block))) {
     this.selector = block.type || "";
@@ -132,7 +132,9 @@ BlockMorph.prototype.init = function (block) {
       let blockKey = value.block ? "block" : "shadow";
       let block = new BlockMorph(value[blockKey]);
       value[blockKey] =
-        BlockMorph.isReporter(block) || BlockMorph.isMultiArg(block) ? block : new CSlotMorph(block);
+        BlockMorph.isReporter(block) || BlockMorph.isMultiArg(block)
+          ? block
+          : new CSlotMorph(block);
       value[blockKey].parent = this;
     });
     this.cachedInputs = Object.keys(this.myInputs)
@@ -148,11 +150,36 @@ BlockMorph.prototype.fullImage = function () {
   let temp = new Morph();
   temp.color = new Color(255, 255, 0);
   return temp.fullImage();
-}
+};
+BlockMorph.prototype.isEmptySlot = function () {
+  if (this.selector.includes("constant")) {
+    return [undefined, null, ""].includes(Object.values(this.fields)[0]);
+  }
+  return false;
+};
 BlockMorph.prototype.allEmptySlots = function () {
-  //!TEMPORARY KLUDGE
-  return [];
-}
+  // answer empty input slots of all children excluding myself,
+  // but omit those in nested rings (lambdas) and JS-Function primitives.
+  // Used by the evaluator when binding implicit formal parameters
+  // to empty input slots
+  var empty = [];
+  if (
+    !(BlockMorph.isRing(this)) &&
+    // disregard custom C-slots, because they should be treated as
+    // rings. Commented out for now...
+    // !(this instanceof CSlotMorph && !this.isStatic) &&
+    this.selector !== "reportJSFunction"
+  ) {
+    this.inputs().forEach((input) => {
+      if (input.isEmptySlot && input.isEmptySlot() && !BlockMorph.isMultiArg(input)) {
+        empty.push(input);
+      } else if (input.allEmptySlots) {
+        empty = empty.concat(input.allEmptySlots());
+      }
+    });
+  }
+  return empty;
+};
 BlockMorph.prototype.inputs = function () {
   return this.cachedInputs;
 };
@@ -200,16 +227,18 @@ BlockMorph.prototype.show = function () {
 };
 
 BlockMorph.prototype.setIsUnevaluated = function () {
-    this.isUnevaluated = () => {
-      return this.parent.selector.startsWith("reify");
+  this.isUnevaluated = () => {
+    return this.parent.selector.startsWith("reify");
     // answer whether my parent block's slot is designated to be of an
     // 'unevaluated' kind, denoting a spedial form
-    var spec = "";//this.getSlotSpec();
-    return spec === '%anyUE' ||
-        spec === '%boolUE' ||
-        spec === '%nUE' ||
-        spec === '%f';
-    }
+    var spec = ""; //this.getSlotSpec();
+    return (
+      spec === "%anyUE" ||
+      spec === "%boolUE" ||
+      spec === "%nUE" ||
+      spec === "%f"
+    );
+  };
 };
 
 BlockMorph.prototype.contents = function () {
@@ -217,7 +246,7 @@ BlockMorph.prototype.contents = function () {
     return null;
   }
   return this.inputs()[0];
-}
+};
 
 // MultiArgMorph
 

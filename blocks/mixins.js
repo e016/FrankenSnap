@@ -120,3 +120,10 @@ var DROPDOWN_MIXIN = {
       .appendField(new Blockly.FieldDropdown(Object.entries(this.dropdownState)), 'DROPDOWN');
   }
 };
+
+var NUMBER_FIELD_VALIDATION = function () {
+  this.getField('NUM').setValidator(function (newValue) {
+    // Force a number.
+    return newValue === "0" ? 0 : newValue ? +newValue : "";
+  });
+};

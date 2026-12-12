@@ -116,6 +116,70 @@ var toolbox = {
         },
         {
           kind: "block",
+          type: "changeXPosition",
+          inputs: {
+            X: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "setXPosition",
+          inputs: {
+            X: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "changeYPosition",
+          inputs: {
+            Y: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "setYPosition",
+          inputs: {
+            Y: {
+              shadow: {
+                type: "constantNum",
+                fields: {
+                  NUM: "0",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "bounceOffEdge",
+        },
+        {
+          kind: "block",
+          type: "getPosition",
+        },
+        {
+          kind: "block",
           type: "xPosition",
         },
         {

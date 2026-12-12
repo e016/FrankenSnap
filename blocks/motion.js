@@ -135,6 +135,91 @@ blocks = [...blocks, ...[
     helpUrl: '',
   },
   {
+    type: 'changeXPosition',
+    message0: 'change x by %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'X',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'setXPosition',
+    message0: 'set x by %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'X',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'changeYPosition',
+    message0: 'change y by %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'Y',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'setYPosition',
+    message0: 'set y by %1',
+    args0: [
+      {
+        type: 'input_value',
+        name: 'Y',
+        check: 'Number',
+      },
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'bounceOffEdge',
+    message0: 'if on edge, bounce',
+    args0: [
+    ],
+    previousStatement: null,
+    nextStatement: null,
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
+    type: 'getPosition',
+    message0: 'position',
+    args0: [
+    ],
+    output: "List",
+    style: "motion_blocks",
+    tooltip: '',
+    helpUrl: '',
+  },
+  {
     type: 'xPosition',
     message0: 'x position',
     args0: [

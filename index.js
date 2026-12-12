@@ -26,6 +26,8 @@ function main() {
     DROPDOWN_MIXIN
   );
 
+  Blockly.Extensions.register('number_field_validation', NUMBER_FIELD_VALIDATION);
+
   Object.keys(Blockly.Blocks).forEach((type) => {
     let originalBlockFun = Blockly.Blocks[type].init;
     let hasMutator = type === "constantMultiArg";
